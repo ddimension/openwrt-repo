@@ -122,8 +122,10 @@ Layout der Site:
   der älteren Version würde löschen, was die neuere angelegt hat. Entfernen nur
   explizit mit `--remove`.
 - **Guards:** ein Feed-Ziel wird nur mit `SRC/packages.adb` ersetzt, ein
-  `images/`-Ziel nur mit mindestens einer `*sysupgrade*`-Datei. Ein halb
-  gescheiterter Lauf überschreibt keinen guten Stand.
+  `images/`-Ziel nur mit mindestens einem sysupgrade-Image (`*sysupgrade*`,
+  auf x86 `*-combined*.img.gz`: x86 hat keine Datei dieses Namens, sein
+  sysupgrade nimmt das combined-Image — bis 2026-12-03 blieb x86 deshalb
+  ungeschrieben). Ein halb gescheiterter Lauf überschreibt keinen guten Stand.
 - **Nebenläufigkeit:** Push als Compare-and-Swap (`--force-with-lease` gegen den
   Commit, auf dem die neue Site gebaut wurde); wer verliert, liest neu, wendet
   seine Änderung erneut an und versucht es wieder (bis 10×). **Keine**
@@ -341,6 +343,11 @@ DTS, LZMA-Loader). Quellen:
   OpenWrt-Configs schon beantwortet oder liegen unter abgeschalteten Menüs
   (`HP_WMI`, `DELL_WMI_PRIVACY`), oldconfig fragt also nichts. `config.x86`
   legt WLAN (AX201), USB-NIC, i915, t7xx und das HP-Unlock-Modul ins Image.
+  Nach gh-pages (`images/x86/master/`) gehen nur die beiden UEFI-Images
+  (`ext4-combined-efi` für eine mit einem anderen OS geteilte Platte,
+  `squashfs-combined-efi` sonst): x86 baut zwölf Images und Tarballs, ~175 MB
+  pro Basis, die Pages-Site hält 1 GB und trug am 2026-12-03 schon ~680 MB.
+  Der Rest bleibt im Artefakt des Laufs.
   Letzteres kommt aus dem **privaten** Repo
   `ddimension/hp_elitebook_850_g7_wwan_unlock` (Matrix-Schlüssel
   `private_feed:`): der Workflow klont es **auf dem Runner** mit dem

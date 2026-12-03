@@ -543,6 +543,15 @@ jobs:
             mkdir -p "$stage"
             cp -R "${sub:-$art}/." "$stage/"
             rm -rf "$stage/packages"
+            # x86 builds twelve images and tarballs, ~175 MB a base, against a
+            # Pages site of 1 GB that already holds ~680 MB (2026-12-03): only
+            # the UEFI sysupgrade images go up (ext4 for a disk shared with
+            # another OS, squashfs otherwise). The rest stays in the run's
+            # artifact.
+            if [ "$group" = x86 ]; then
+              find "$stage" -maxdepth 1 -type f \( -name '*.img.gz' -o -name '*.tar.gz' -o -name '*-kernel.bin' \) \
+                ! -name '*-combined-efi.img.gz' -delete
+            fi
             pairs+=("$stage=images/$group/$base")
           done
           if [ ${#pairs[@]} -eq 0 ]; then

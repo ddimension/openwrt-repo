@@ -12,7 +12,9 @@
 #   SRC=DEST       replace DEST (relative to the site root) wholesale with the
 #                  contents of SRC. Guarded, so a half-failed build cannot
 #                  replace the last good state: a target under images/ needs
-#                  at least one *sysupgrade* file in SRC, any other target a
+#                  at least one sysupgrade image in SRC (*sysupgrade*, or on
+#                  x86 *-combined*.img.gz: x86 has no file of that name, its
+#                  sysupgrade takes the combined image), any other target a
 #                  SRC/packages.adb. A pair that fails its guard is skipped.
 #   --remove DEST  delete DEST, e.g. the tree of a release no longer built
 #   --keys DIR     overlay DIR onto keys/: files are added or updated, never
@@ -136,7 +138,7 @@ for pair in ${PAIRS[@]+"${PAIRS[@]}"}; do
 	fi
 	case "$DEST" in
 	images/*)
-		if [ -z "$(find "$src" -type f -name '*sysupgrade*' -print -quit)" ]; then
+		if [ -z "$(find "$src" -type f \( -name '*sysupgrade*' -o -name '*-combined*.img.gz' \) -print -quit)" ]; then
 			echo "::warning::publish-pages: no sysupgrade image in $src, $DEST keeps its published state"
 			continue
 		fi
