@@ -1,0 +1,26 @@
+# Addition for the x86 leg only (x86/64 generic, master base): the HP EliteBook
+# 850 G7 test notebook. Appended to .config after config.wwand
+# (build-images.sh, via $SLUG). The kernel change itself (CONFIG_ACPI_EC=y) is
+# .github/ci/x86-acpi-ec.patch; see the matrix entry for why.
+#
+# The notebook is reached over its WLAN (Intel AX201) or a USB NIC — an image
+# without these drivers flashed onto it leaves it unreachable, and it has no
+# serial console. So both are built in, as on the stock install it ran.
+CONFIG_PACKAGE_kmod-iwlwifi=y
+CONFIG_PACKAGE_iwlwifi-firmware-ax201=y
+CONFIG_PACKAGE_wpad-basic-mbedtls=y
+CONFIG_PACKAGE_iw=y
+CONFIG_PACKAGE_kmod-usb-net-rtl8152=y
+CONFIG_PACKAGE_r8152-firmware=y
+CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+# the local console on the built-in panel
+CONFIG_PACKAGE_kmod-drm-i915=y
+# Its M.2 WWAN slot has carried a Foxconn T99W175/T99W373 (MHI, wwand-mhi in
+# config.wwand) and a Fibocom FM350-GL (MediaTek T7xx): the t7xx driver too.
+CONFIG_PACKAGE_kmod-mtk-t7xx=y
+# reference tools next to wwand for comparisons on the bench
+CONFIG_PACKAGE_mbim-utils=y
+CONFIG_PACKAGE_qmi-utils=y
+# HP's WWAN slot unlock + power cycle (private feed hp_unlock, see the matrix
+# entry). It refuses to build without CONFIG_ACPI_EC=y — the patch of this leg.
+CONFIG_PACKAGE_kmod-hp-elitebook-850-g7-wwan-unlock=y

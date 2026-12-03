@@ -7,6 +7,10 @@
 #   /ccache = geteilter Compile-Cache         (Named Volume owrt-ccache)
 #   /out    = Artefakt-Ausgabe (Workspace/out)
 # Env: SRC_URL SRC_BRANCH PATCH SLUG TARGET SUBTARGET DEVICES WWAND_FEED
+#   EXTRA_FEEDS (optional): weitere feeds.conf-Zeilen eines Legs, durch ';'
+#   getrennt. Ein privater Feed (x86: das HP-Unlock-Repo) kommt als src-link auf
+#   einen Klon, den der Workflow AUF DEM RUNNER mit einem Deploy-Key gezogen
+#   und unter /extrafeed read-only eingehaengt hat: kein Schluessel im Container.
 #   SLUG waehlt zusaetzlich .github/ci/config.<slug>, falls vorhanden
 #   PATCH ist eine Liste von Patch-Pfaden (relativ zum Repo), Reihenfolge zaehlt
 #   WWAND_FEED ist die src-git-Quelle dieses Feeds: <url>;<branch> (Kanal-Spitze)
@@ -16,6 +20,7 @@ set -euo pipefail
 
 : "${SRC_URL:?}"; : "${SRC_BRANCH:?}"; : "${TARGET:?}"; : "${SUBTARGET:?}"
 : "${DEVICES:?}"; : "${WWAND_FEED:?}"; PATCH="${PATCH:-}"
+EXTRA_FEEDS="${EXTRA_FEEDS:-}"
 
 export HOME=/home/builder
 git config --global --add safe.directory /src
@@ -56,6 +61,15 @@ rm -rf dl && ln -s /dl dl
 cp -f feeds.conf.default feeds.conf
 sed -i '/^src-[a-z-]\{1,\}[[:space:]]\{1,\}wwand[[:space:]]/d' feeds.conf
 echo "src-git wwand ${WWAND_FEED}" >> feeds.conf
+# Weitere Feeds eines Legs (Zeilen durch ';' getrennt), eine vorhandene Zeile
+# desselben Namens fliegt vorher raus wie oben bei wwand.
+if [ -n "$EXTRA_FEEDS" ]; then
+	printf '%s\n' "$EXTRA_FEEDS" | tr ';' '\n' | sed 's/^[[:space:]]*//; /^$/d' | while read -r kind name url; do
+		sed -i "/^src-[a-z-]\{1,\}[[:space:]]\{1,\}${name}[[:space:]]/d" feeds.conf
+		echo "${kind} ${name} ${url}" >> feeds.conf
+		echo "extra feed: ${kind} ${name} ${url}"
+	done
+fi
 # Ein gepinnter Feed (<url>^<sha>) wird von scripts/feeds nach dem Klonen nie
 # mehr aktualisiert, und die Quelle merkt es sich VOR dem Klonen. Brach ein
 # frueherer Lauf zwischen clone und checkout ab (Netz, Abbruch), steht

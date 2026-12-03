@@ -8,7 +8,8 @@
 #   fullbuild: Voll-Buildroot je Geraet (PR-Geraet, Kernel-Patch oder eigene
 #             DTS-Aenderung -> kein ImageBuilder moeglich, der bringt seinen
 #             Kernel fertig mit). chateau master/stable, nbg7815 nur master,
-#             nr7101 master/stable (upstream-Quelle + PATCH aus .github/ci).
+#             nr7101 master/stable, x86 nur master (upstream-Quelle +
+#             PATCH aus .github/ci).
 #             wwand-Feed = src-git dieses Repos, gepinnt auf den feed-Commit.
 #             dl/ccache + build_dir persistent (Named Volumes), node-lokal.
 #   zyxel   : lte3301-plus ist upstream und braucht keine Source-Aenderung ->
@@ -34,7 +35,7 @@ on:
         type: boolean
         default: false
       only:
-        description: 'Nur diesen Leg bauen (Matrix-Slug: chateau, nbg7815, nr7101, lte3301 oder zyxel); leer = alle. Publiziert wird dann nur dessen Images-Verzeichnis.'
+        description: 'Nur diesen Leg bauen (Matrix-Slug: chateau, nbg7815, nr7101, lte3301, x86 oder zyxel); leer = alle. Publiziert wird dann nur dessen Images-Verzeichnis.'
         type: string
         default: ''
       feed_ref:
@@ -212,6 +213,28 @@ jobs:
             target: ramips
             subtarget: mt7620
             devices: zyxel_lte3301-m209 zyxel_lte3301-q222
+          # x86/64 (der HP EliteBook 850 G7 als Testgeraet): upstream, aber mit
+          # CONFIG_ACPI_EC=y. OpenWrts x86-Kernel baut ohne EC-Treiber
+          # (generic/config-6.18: "# CONFIG_ACPI_EC is not set", x86 ueberschreibt
+          # es nicht); dann ueberspringt HPs WWAN-Power-Resource (PXP_._OFF/_ON)
+          # ihren ganzen Rumpf, das Modem bleibt ueber reboot und poweroff
+          # bestromt, und ein haengendes Modem kommt nur nach 30 s Power-Taste
+          # zurueck (wwand docs/gotchas.md, "A PCIe modem is switched off when
+          # the host shuts down"). Wie nr7101: Quelle upstream, die Aenderung
+          # als PATCH, kein Fork-Branch. Pakete fuer WLAN/USB-NIC/T7xx kommen aus
+          # config.x86. Nur master: der EliteBook laeuft auf SNAPSHOT.
+          - slug: x86
+            base: master
+            src_url: https://github.com/openwrt/openwrt.git
+            src_branch: main
+            patch: .github/ci/x86-acpi-ec.patch
+            target: x86
+            subtarget: '64'
+            devices: generic
+            # das HP-Unlock-Modul (kmod-hp-elitebook-850-g7-wwan-unlock, in
+            # config.x86): privates Repo, auf dem Runner geklont mit dem
+            # Read-only-Deploy-Key im Secret HP_UNLOCK_DEPLOY_KEY
+            private_feed: 'hp_unlock git@github.com:ddimension/hp_elitebook_850_g7_wwan_unlock.git'
     env:
       TARGET: ${{ matrix.target }}
       SUBTARGET: ${{ matrix.subtarget }}
@@ -268,6 +291,9 @@ jobs:
           # sie sich aendert; build-images.sh prueft zusaetzlich, dass der
           # persistente Klon wirklich auf dem Pin steht.
           WWAND_FEED: ${{ format('{0}^{1}', env.FEED_GIT, needs.feed.outputs.sha) }}
+          # nur fuer Legs mit private_feed (x86): der Deploy-Key dafuer
+          FEED_KEY: ${{ matrix.private_feed && secrets.HP_UNLOCK_DEPLOY_KEY || '' }}
+          PRIVATE_FEED: ${{ matrix.private_feed }}
         run: |
           # Vom Runner-CT freigegebene Kerne bestimmen. pct --cores setzt eine
           # cgroup-CPU-Quota; nproc ignoriert die und meldet die volle Node-Kernzahl
@@ -299,6 +325,34 @@ jobs:
           # 36208553999) blieb genau dort stehen: Load 0.00, zwei
           # `fakeroot .. apk mkpkg` in anon_pipe_read, ihre faked in
           # poll_schedule_timeout -- bis der Stall-Wachhund nach 45 min abbrach.
+          #
+          # Ein privater Feed (private_feed: "<name> <ssh-url>") wird HIER auf
+          # dem Runner geklont, mit dem Deploy-Key aus dem Secret, und dem
+          # Container nur als read-only Verzeichnis gegeben (src-link): der
+          # Schluessel kommt nie in den Container (dort gibt es auch kein ssh)
+          # und liegt nur fuer die Dauer des Clones auf der Platte. GitHubs
+          # Host-Key ist fest eingetragen statt beim ersten Kontakt geglaubt.
+          xdir="$(mktemp -d)"
+          trap 'rm -rf "$xdir"' EXIT
+          mkdir -p "$xdir/feeds"
+          chmod 755 "$xdir" "$xdir/feeds"
+          extra=""
+          if [ -n "$PRIVATE_FEED" ]; then
+            read -r fname furl <<< "$PRIVATE_FEED"
+            [ -n "$FEED_KEY" ] || { echo "::error::private_feed $fname: Secret HP_UNLOCK_DEPLOY_KEY fehlt"; exit 1; }
+            ( umask 077; printf '%s\n' "$FEED_KEY" > "$xdir/key"
+              echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$xdir/known_hosts" )
+            GIT_SSH_COMMAND="ssh -i $xdir/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$xdir/known_hosts -o StrictHostKeyChecking=yes" \
+              git clone -q --depth 1 "$furl" "$xdir/feeds/$fname"
+            rm -f "$xdir/key" "$xdir/known_hosts"
+          fi
+          # nicht in die Umgebung des langen docker-Prozesses vererben
+          unset FEED_KEY
+          if [ -n "$PRIVATE_FEED" ]; then
+            git -C "$xdir/feeds/$fname" log --oneline -1
+            chmod -R a+rX "$xdir/feeds"
+            extra="src-link $fname /extrafeed/$fname"
+          fi
           docker run --rm --user 1000:1000 \
             --ulimit nofile=1024:1048576 \
             -e SRC_URL='${{ matrix.src_url }}' \
@@ -307,6 +361,8 @@ jobs:
             -e SLUG='${{ matrix.slug }}' \
             -e TARGET="$TARGET" -e SUBTARGET="$SUBTARGET" -e DEVICES="$DEVICES" \
             -e WWAND_FEED="$WWAND_FEED" \
+            -e EXTRA_FEEDS="$extra" \
+            -v "$xdir/feeds":/extrafeed:ro \
             -e MAKE_JOBS="$jobs" \
             -e TESTING_KERNEL='${{ github.event.inputs.testing_kernel == 'true' && '1' || '' }}' \
             -v "$GITHUB_WORKSPACE":/ci:ro \

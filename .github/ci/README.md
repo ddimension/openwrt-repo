@@ -21,7 +21,7 @@ Zwei Workflows:
   (main bei jedem Push, stable nur bei einem Release-Tag); stable zusätzlich in
   den Alt-Pfad `<release>/<arch>/`.
 - **`build-device-images.yml`** — baut fertige **Firmware-Images** (chateau,
-  nbg7815, nr7101, LTE3301-M209/Q222, lte3301-plus) mit wwand-Stack und
+  nbg7815, nr7101, LTE3301-M209/Q222, lte3301-plus, x86/64) mit wwand-Stack und
   `ddimension-feed`, immer gegen den **stable**-Kanal.
 
 Beide schreiben gh-pages **ausschließlich** über `.github/ci/publish-pages.sh`.
@@ -287,7 +287,7 @@ Voll-Builds pinnen ihn, der zyxel-Leg wartet auf seinen `.published`-Stempel,
 
 **Ort der Images:**
 - dauerhaft auf gh-pages unter `images/<gruppe>/<base>/`
-  (`<gruppe>` = chateau | nbg7815 | nr7101 | lte3301 | zyxel, `<base>` = OpenWrt-Basis master |
+  (`<gruppe>` = chateau | nbg7815 | nr7101 | lte3301 | x86 | zyxel, `<base>` = OpenWrt-Basis master |
   stable), flach, ohne Paket-Repo, mit `.published`;
 - als **Run-Artefakte** `images-<gruppe>-<base>` (Retention **30 Tage**,
   `if-no-files-found: warn`). Holen:
@@ -302,7 +302,7 @@ Die Namen bleiben, weil Volumes (`owrt-src-<slug>-<base>`, `owrt-ib-<base>`) und
 Artefakte daran hängen — ein Rename kostet den chateau-Leg sein warmes `build_dir`
 (~12 h Kaltbau).
 
-### Voll-Buildroot (chateau, nbg7815, nr7101, lte3301)
+### Voll-Buildroot (chateau, nbg7815, nr7101, lte3301, x86)
 
 Kein ImageBuilder möglich: die Geräte gibt es **nur in PR-Branches** des Forks
 `ddimension/openwrt` (chateau zusätzlich Kernel-Patch `routerbootpart.c`, eigenes
@@ -331,6 +331,25 @@ DTS, LZMA-Loader). Quellen:
   verschiebt upstream den Kontext, scheitert der Leg laut — dann Patch neu
   erzeugen (er liegt in keinem Branch). Das Gerät lief vorher im zyxel-Leg
   (ImageBuilder), der keinen eigenen Kernel bauen kann.
+- **x86 (nur master, x86/64 `generic`, der HP EliteBook 850 G7):** **kein**
+  Fork-Branch — Quelle ist upstream `main`, die Änderung kommt wie bei nr7101
+  als `PATCH=.github/ci/x86-acpi-ec.patch`: `CONFIG_ACPI_EC=y` in
+  `target/linux/x86/64/config-6.18`. OpenWrts x86-Kernel baut ohne EC-Treiber;
+  dann tut HPs WWAN-Power-Resource nichts, das Modem bleibt über `reboot` und
+  `poweroff` bestromt, und ein hängendes kommt nur nach 30 s Power-Taste zurück
+  (wwand `docs/gotchas.md`). Alle von `ACPI_EC` abhängigen Symbole sind in den
+  OpenWrt-Configs schon beantwortet oder liegen unter abgeschalteten Menüs
+  (`HP_WMI`, `DELL_WMI_PRIVACY`), oldconfig fragt also nichts. `config.x86`
+  legt WLAN (AX201), USB-NIC, i915, t7xx und das HP-Unlock-Modul ins Image.
+  Letzteres kommt aus dem **privaten** Repo
+  `ddimension/hp_elitebook_850_g7_wwan_unlock` (Matrix-Schlüssel
+  `private_feed:`): der Workflow klont es **auf dem Runner** mit dem
+  Read-only-Deploy-Key im Secret **`HP_UNLOCK_DEPLOY_KEY`** (GitHubs Host-Key
+  fest eingetragen, der Schlüssel nur für die Dauer des Clones auf der Platte)
+  und gibt den Klon dem Container read-only als `src-link`-Feed unter
+  `/extrafeed`. Kein Schlüssel im Container — der hat auch kein `ssh`.
+  Fehlt das Secret, bricht der Leg vor dem Container mit einer Fehlermeldung ab. Das Modul baut nur mit
+  `CONFIG_ACPI_EC=y` (`#error` sonst).
 - **lte3301 (nur master):** Fork-Branch `lte3301` für **LTE3301-M209/Q222** —
   Geräte, die es upstream **nicht** gibt. Der Branch ist der Stand von
   openwrt/openwrt#25670 (DTS `mt7620n_zyxel_lte3301-{m209,q222}.dts` mit dem

@@ -1,0 +1,12 @@
+diff --git a/target/linux/x86/64/config-6.18 b/target/linux/x86/64/config-6.18
+index c9eaef6..290dc6b 100644
+--- a/target/linux/x86/64/config-6.18
++++ b/target/linux/x86/64/config-6.18
+@@ -12,6 +12,7 @@ CONFIG_ACPI_CPU_FREQ_PSS=y
+ # CONFIG_ACPI_DEBUGGER is not set
+ # CONFIG_ACPI_DOCK is not set
+ # CONFIG_ACPI_DPTF is not set
++CONFIG_ACPI_EC=y
+ # CONFIG_ACPI_EC_DEBUGFS is not set
+ CONFIG_ACPI_FAN=y
+ # CONFIG_ACPI_FFH is not set
