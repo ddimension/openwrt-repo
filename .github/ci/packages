@@ -24,6 +24,9 @@ ddimension-feed
 qfirehose
 qflash
 qlog
+# Qualcomm EDL/DIAG/AT tool; wwand-rsim writes the UIM Remote switch over DIAG
+# with it where no AT command reaches it (qfenix/Makefile)
+qfenix
 qrtr
 wwand
 wwand-lpac
