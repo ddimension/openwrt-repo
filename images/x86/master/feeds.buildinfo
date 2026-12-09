@@ -1,0 +1,7 @@
+src-git packages https://git.openwrt.org/feed/packages.git^ec6a771309d36ce0b7f18f57aa780161a0a46b76
+src-git luci https://git.openwrt.org/project/luci.git^d419987ce96278ac48ed969700bbb5d6c02a01db
+src-git routing https://git.openwrt.org/feed/routing.git^ea8633da9c461a9bdc62a0323439d31180762e03
+src-git telephony https://git.openwrt.org/feed/telephony.git^06feffc2c154993f555b43756ef7db6dd7e58225
+src-git video https://github.com/openwrt/video.git^4616bdc1e5f811e98240ccae387970dcd1f39f8e
+src-git wwand https://github.com/ddimension/openwrt-repo.git^16860b9202aaf84b6cddc6af050bb20630027d94
+src-link hp_unlock /extrafeed/hp_unlock
