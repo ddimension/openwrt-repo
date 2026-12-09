@@ -222,7 +222,16 @@ jobs:
           # ("cannot tail-call", generated_message_tctable_full.cc:57; run
           # 44683844622, 2026-11-20 — GCC 14.4 the day before built it), which
           # turned the snapshot mips_24kc and mipsel_24kc legs red.
-          EXTRA_CONFIG: 'CONFIG_PACKAGE_collectd-mod-write-prometheus=n'
+          #
+          # collectd-mod-mqtt OFF for the same reason: nothing of ours ships
+          # it, and it is the only path to libmosquitto (collectd Makefile,
+          # BuildPlugin mqtt: +PACKAGE_collectd-mod-mqtt:libmosquitto). A
+          # mosquitto that fails to build takes luci-app-wwand with it:
+          # openwrt-25.12's mosquitto 2.0.23 expects a source hash the
+          # re-rolled tarball no longer has (fixed on master in b0e13ef9e,
+          # not yet on openwrt-25.12 as of 2026-12-09; run 47995841947 lost
+          # luci-app-wwand on five 25.12 architectures).
+          EXTRA_CONFIG: 'CONFIG_PACKAGE_collectd-mod-write-prometheus=n CONFIG_PACKAGE_collectd-mod-mqtt=n'
           # PACKAGES comes from the "Package list" step (GITHUB_ENV) — do not
           # set it here, a step env would override it.
           INDEX: 1
