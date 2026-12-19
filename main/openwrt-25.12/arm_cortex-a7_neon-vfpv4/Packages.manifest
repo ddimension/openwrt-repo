@@ -1,0 +1,1575 @@
+Package: ddimension-feed
+Version: 1-r4
+Depends: libc
+Provides: ddimension-feed-any
+Source: /feed/ddimension-feed
+License: GPL-2.0-only
+URL: https://github.com/ddimension/openwrt-repo
+Maintainer: Andre Valentin <avalentin@marcant.net>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 497
+Description: Points apk at the ddimension package feeds and installs the public key their indexes are signed with. Install it once by name from the modem feed, with --allow-untrusted; after that both feeds are trusted and every further change to an address or to the key arrives as an ordinary upgrade. The two .list files it writes name the trees for the channel (stable or main), release and architecture this package was built for: the modem feed and the add-on feed, both signed with the key installed here. None of the files is a conffile: an address that an update cannot correct is the problem this package exists to avoid. To follow a further feed, add another file in /etc/apk/repositories.d rather than editing these.
+
+Package: luci-app-wwand
+Version: 1.10.0_pre13-r1
+Depends: libc, luci-base, wwand
+Provides: luci-app-wwand-any
+Source: /feed/luci-app-wwand
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 492041
+Description: LuCI status and configuration app for the wwand cellular modem daemon.
+
+Package: luci-app-wwand-esim-transfer
+Version: 0.1.0-r2
+Depends: libc, luci-base, wwand-esim-transfer
+Provides: luci-app-wwand-esim-transfer-any
+Source: /feed/wwand-esim-transfer
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 23829
+Description: Network -> eSIM Transfer: release a profile, import a code (paste or a QR image), look for a queued profile, and run a TS.43 transfer.
+
+Package: luci-app-wwand-ims
+Version: 0.2.0_pre32-r1
+Depends: libc, luci-base, wwand-ims
+Provides: luci-app-wwand-ims-any
+Source: /feed/wwand-ims
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 35556
+Description: Status -> VoLTE: the IMS registration, the phones registered at sipd, the running call and the last ten calls. Network -> VoLTE: /etc/config/wwand_ims (the SIP gateway, phones and trunks, the IMS modem, operator profiles).
+
+Package: luci-app-wwand-ipa
+Version: 0.2.0_p4-r1
+Depends: libc, luci-base, wwand-ipa
+Provides: luci-app-wwand-ipa-any
+Source: /feed/wwand-ipa
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 13436
+Description: Network -> eSIM Fleet: per modem, where the eIM polling stands, what the last run did to the card, and a poll on request.
+
+Package: luci-app-wwand-rsim
+Version: 0.1.1_p28-r1
+Depends: libc, luci-base, wwand-rsim
+Provides: luci-app-wwand-rsim-any
+Source: /feed/wwand-rsim
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 55390
+Description: Network -> Remote SIM: per modem, where its SIM comes from (its own, a reader on the router or on another machine over SSH, or another modem lending its card), the state of the remote card, and the router's SSH key.
+
+Package: luci-app-wwand-statistics
+Version: 1.10.0_pre13-r1
+Depends: libc, luci-app-statistics, wwand
+Provides: luci-app-wwand-statistics-any
+Source: /feed/luci-app-wwand
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 6304
+Description: RRD graph definitions for the data `wwandctl collectd` feeds into collectd: signal strength, band power, quality, SINR, modem temperature and state, one line per radio technology. Split out because it drops a file into luci-app-statistics' own resource tree, which is only meaningful when that app is installed — luci-app-statistics lists that directory at runtime, so nothing over there has to know about us. Feeding it needs no extra package at all: config statistics 'collectd_exec' option enable '1' config collectd_exec_input option cmdline '/usr/bin/wwandctl collectd'
+
+Package: luci-i18n-wwand-pl
+Version: 1.10.0_pre13-r1
+Depends: libc, luci-app-wwand
+Provides: luci-i18n-wwand-pl-any
+Source: /feed/luci-app-wwand
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 70426
+Description: Translation for luci-app-wwand (pl).
+
+Package: luci-proto-wwand
+Version: 1.9.0_pre4-r1
+Depends: libc, luci-app-wwand, luci-base, wwand
+Provides: luci-proto-wwand-any
+Source: /feed/luci-proto-wwand
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 41079
+Description: LuCI protocol handler for the wwand cellular modem daemon: the network-native 'wwand' proto plus the legacy 'qmi' alias.
+
+Package: qfenix
+Version: 0.1.0_p5-r1
+Depends: libc, libusb-1.0-0, libxml2-16
+Provides: qfenix-any
+Source: /feed/qfenix
+License: BSD-3-Clause
+URL: https://github.com/iamromulan/qfenix
+Maintainer: André Valentin <a.valentin@ddimension.net>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 277901
+Description: qfenix talks to Qualcomm modems over EDL (Sahara/Firehose), DIAG and AT: flash firmware, read and write NV items, list, pull, push and back up the modem's EFS (XQCN or tar), an AT console, SMS and USSD. Used by wwand-rsim to reach the UIM Remote switch over DIAG on modems without an AT command for it. Every EFS command takes the modem offline until it is reset.
+
+Package: qfirehose
+Version: 1.4.21-r3
+Depends: libc, libpthread
+Provides: qfirehose-any
+Source: /feed/qfirehose
+License: Quectel-Proprietary
+Maintainer: André Valentin <a.valentin@ddimension.net>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 95232
+Description: QFirehose firmware update tool for Quectel devices (sahara/firehose protocol)
+
+Package: qflash
+Version: 2.0-r2
+Depends: libc, libpthread, librt, libstdcpp6
+Provides: qflash-any
+Source: /feed/qflash
+License: Quectel-Proprietary
+Maintainer: André Valentin <a.valentin@ddimension.net>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 106571
+Description: QFlash 2.0, the legacy Quectel firmware update tool (fastboot/sahara/streaming/firehose)
+
+Package: qlog
+Version: 1.5.8-r2
+Depends: libc, librt, libstdcpp6
+Provides: qlog-any
+Source: /feed/qlog
+License: Quectel-Customer-Use
+Maintainer: André Valentin <a.valentin@ddimension.net>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 119805
+Description: Quectel QLog captures raw diagnostic (QMDL) logs from a Quectel cellular module's USB/PCIe diag port for offline analysis (QCAT/QXDM or scat). Ships Quectel's pre-built filter profiles (OTA/data, registration/context activation, simple data, throughput, full message, 5G NR/V2X) under /usr/share/qlog/conf/.
+
+Package: qrtr-lookup
+Version: 1.2-r1
+Depends: kmod-qrtr, libc
+Provides: qrtr-lookup-any
+Source: /feed/qrtr
+License: BSD-3-Clause
+URL: https://github.com/linux-msm/qrtr
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 20607
+Description: qrtr-lookup asks the kernel's QRTR name server for every registered service and prints node, port, service and instance, with the QMI service name where it knows one. For debugging modems whose QMI runs over QRTR on PCIe/MHI.
+
+Package: rsim-card
+Version: 0.1.1_p28-r1
+Depends: libc, libusb-1.0-0
+Provides: rsim-card-any
+Source: /feed/wwand-rsim
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 98329
+Description: The card-side helper of wwand-rsim on its own: it owns a SIM card reader (Phoenix/Smartmouse serial readers, the WB Electronics Smartmouse USB over libusb) or the SIM of a modem it reaches over its AT port (at:<tty>, AT+CSIM; that modem's radio is switched off while its card is lent), and speaks JSON lines on stdin/stdout; a paired phone's SIM over the Bluetooth SIM Access Profile (bt:<address>, kernel sockets only); or a card in an osmo-remsim SIM bank, as its RSPRO client (rspro:<server>[:port][/<bank>:<slot>], used by the router itself — never served over SSH). `rsim-card --list` shows what the machine offers; `rsim-card --serve` is the forced command for the router's SSH key. Install it on a router that only holds the reader or the modem (a SIM host); the router with the using modem reaches it over SSH (rsim_reader ssh:<user>@<host>:<reader>). Needs nothing of wwand.
+
+Package: rsim-card-pcsc
+Version: 0.1.1_p28-r1
+Depends: ccid, libc, libpcsclite, libusb-1.0-0, pcscd
+Provides: rsim-card=0.1.1_p28-r1, rsim-card-pcsc-any
+Source: /feed/wwand-rsim
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 102425
+Description: rsim-card with the PC/SC backend as well (pcsc:<reader name or index>): any CCID smart-card reader through pcscd, besides the Smartmouse USB, Phoenix and AT readers. Installed instead of rsim-card; pulls in pcscd and the CCID driver. `rsim-card --list` shows the readers pcscd knows.
+
+Package: strongswan
+Version: 6.0.7-r118
+Depends: ip, kmod-ipsec, kmod-ipsec4, kmod-ipsec6, libc, libpthread
+Provides: strongswan-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 352769
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains shared libraries and scripts.
+
+Package: strongswan-charon
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-charon-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 562278
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains charon, an IKEv2 keying daemon.
+
+Package: strongswan-charon-cmd
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon
+Provides: strongswan-charon-cmd-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17918
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains the charon-cmd utility.
+
+Package: strongswan-default
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon, strongswan-mod-aes, strongswan-mod-attr, strongswan-mod-connmark, strongswan-mod-constraints, strongswan-mod-des, strongswan-mod-dnskey, strongswan-mod-fips-prf, strongswan-mod-gmp, strongswan-mod-hmac, strongswan-mod-kernel-netlink, strongswan-mod-md5, strongswan-mod-mgf1, strongswan-mod-pem, strongswan-mod-pgp, strongswan-mod-pkcs1, strongswan-mod-pubkey, strongswan-mod-random, strongswan-mod-rc2, strongswan-mod-resolve, strongswan-mod-revocation, strongswan-mod-sha1, strongswan-mod-sha2, strongswan-mod-socket-default, strongswan-mod-sshkey, strongswan-mod-updown, strongswan-mod-x509, strongswan-mod-xauth-generic, strongswan-mod-xcbc, strongswan-swanctl
+Provides: strongswan-default-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This meta-package contains only dependencies to match upstream defaults.
+
+Package: strongswan-full
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon, strongswan-charon-cmd, strongswan-ipsec, strongswan-mod-addrblock, strongswan-mod-aes, strongswan-mod-agent, strongswan-mod-attr, strongswan-mod-attr-sql, strongswan-mod-blowfish, strongswan-mod-ccm, strongswan-mod-chapoly, strongswan-mod-cmac, strongswan-mod-connmark, strongswan-mod-constraints, strongswan-mod-coupling, strongswan-mod-ctr, strongswan-mod-curl, strongswan-mod-curve25519, strongswan-mod-des, strongswan-mod-dhcp, strongswan-mod-dnskey, strongswan-mod-drbg, strongswan-mod-duplicheck, strongswan-mod-eap-aka, strongswan-mod-eap-aka-3gpp, strongswan-mod-eap-dynamic, strongswan-mod-eap-identity, strongswan-mod-eap-md5, strongswan-mod-eap-mschapv2, strongswan-mod-eap-radius, strongswan-mod-eap-simaka-pseudonym, strongswan-mod-eap-simaka-reauth, strongswan-mod-eap-tls, strongswan-mod-farp, strongswan-mod-fips-prf, strongswan-mod-forecast, strongswan-mod-gcm, strongswan-mod-gcrypt, strongswan-mod-gmp, strongswan-mod-ha, strongswan-mod-hmac, strongswan-mod-kdf, strongswan-mod-kernel-netlink, strongswan-mod-ldap, strongswan-mod-led, strongswan-mod-load-tester, strongswan-mod-lookip, strongswan-mod-md4, strongswan-mod-md5, strongswan-mod-mgf1, strongswan-mod-mysql, strongswan-mod-openssl, strongswan-mod-p-cscf, strongswan-mod-pem, strongswan-mod-pgp, strongswan-mod-pkcs1, strongswan-mod-pkcs11, strongswan-mod-pkcs12, strongswan-mod-pkcs7, strongswan-mod-pkcs8, strongswan-mod-pubkey, strongswan-mod-random, strongswan-mod-rc2, strongswan-mod-resolve, strongswan-mod-revocation, strongswan-mod-sha1, strongswan-mod-sha2, strongswan-mod-sha3, strongswan-mod-smp, strongswan-mod-socket-default, strongswan-mod-sql, strongswan-mod-sqlite, strongswan-mod-sshkey, strongswan-mod-stroke, strongswan-mod-test-vectors, strongswan-mod-unity, strongswan-mod-updown, strongswan-mod-vici, strongswan-mod-whitelist, strongswan-mod-wolfssl, strongswan-mod-x509, strongswan-mod-xauth-eap, strongswan-mod-xauth-generic, strongswan-mod-xcbc, strongswan-pki, strongswan-swanctl
+Provides: strongswan-full-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This meta-package contains dependencies for all of the strongswan plugins except kernel-libipsec, socket-dynamic and which are omitted in favor of the kernel-netlink and socket-default plugins.
+
+Package: strongswan-gencerts
+Version: 6.0.7-r118
+Depends: bash, libc, strongswan, strongswan-pki
+Provides: strongswan-gencerts-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 3194
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains the X.509 certificate generation utility.
+
+Package: strongswan-ipsec
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-ipsec-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 18944
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains the ipsec utility.
+
+Package: strongswan-isakmp
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon, strongswan-ipsec, strongswan-mod-aes, strongswan-mod-des, strongswan-mod-gmpdh, strongswan-mod-hmac, strongswan-mod-kernel-netlink, strongswan-mod-md5, strongswan-mod-mgf1, strongswan-mod-pubkey, strongswan-mod-random, strongswan-mod-sha1, strongswan-mod-socket-default, strongswan-mod-stroke, strongswan-mod-updown
+Provides: strongswan-isakmp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This meta-package contains only dependencies to establish ISAKMP / IKE PSK connections, dropping other capabilities in favor of small size Can fit most routers even with 4Mb flash (after removing IPv6 support).
+
+Package: strongswan-libsimaka
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-libsimaka-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 21030
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains libsimaka for the strongSwan plugins eap-aka, eap-simaka-pseudonym and eap-simaka-reauth.
+
+Package: strongswan-libtls
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-libtls-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 116073
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains libtls for strongSwan plugins eap-tls, eap-ttls, eap-peap, tnc-tnccs
+
+Package: strongswan-minimal
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon, strongswan-mod-aes, strongswan-mod-gmp, strongswan-mod-hmac, strongswan-mod-kernel-netlink, strongswan-mod-mgf1, strongswan-mod-pubkey, strongswan-mod-random, strongswan-mod-sha1, strongswan-mod-socket-default, strongswan-mod-stroke, strongswan-mod-updown, strongswan-mod-x509, strongswan-mod-xcbc
+Provides: strongswan-minimal-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This meta-package contains only dependencies for a minimal IKEv2 setup.
+
+Package: strongswan-mod-addrblock
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-addrblock-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8815
+Description: StrongSwan RFC 3779 address block constraint support plugin
+
+Package: strongswan-mod-aes
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-aes-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 33227
+Description: StrongSwan AES crypto plugin
+
+Package: strongswan-mod-agent
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-agent-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12720
+Description: StrongSwan SSH agent signing plugin
+
+Package: strongswan-mod-attr
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-attr-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8966
+Description: StrongSwan file based config plugin
+
+Package: strongswan-mod-attr-sql
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon
+Provides: strongswan-mod-attr-sql-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 41845
+Description: StrongSwan SQL based config plugin
+
+Package: strongswan-mod-blowfish
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-blowfish-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12692
+Description: StrongSwan Blowfish crypto plugin
+
+Package: strongswan-mod-ccm
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-ccm-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 9131
+Description: StrongSwan CCM AEAD wrapper crypto plugin
+
+Package: strongswan-mod-chapoly
+Version: 6.0.7-r118
+Depends: kmod-crypto-chacha20poly1305, libc, strongswan
+Provides: strongswan-mod-chapoly-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12719
+Description: StrongSwan ChaCha20-Poly1305 AEAD crypto plugin
+
+Package: strongswan-mod-cmac
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-cmac-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8640
+Description: StrongSwan CMAC crypto plugin
+
+Package: strongswan-mod-connmark
+Version: 6.0.7-r118
+Depends: libc, libip4tc2, strongswan
+Provides: strongswan-mod-connmark-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8596
+Description: StrongSwan netfilter connection marking plugin
+
+Package: strongswan-mod-constraints
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-constraints-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12728
+Description: StrongSwan advanced X509 constraint checking plugin
+
+Package: strongswan-mod-coupling
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-coupling-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8811
+Description: StrongSwan IKEv2 plugin to couple peer certificates permanently to authentication plugin
+
+Package: strongswan-mod-ctr
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-ctr-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4651
+Description: StrongSwan Counter Mode wrapper crypto plugin
+
+Package: strongswan-mod-curl
+Version: 6.0.7-r118
+Depends: libc, libcurl4, strongswan
+Provides: strongswan-mod-curl-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8818
+Description: StrongSwan cURL fetcher plugin plugin
+
+Package: strongswan-mod-curve25519
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-curve25519-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 78512
+Description: StrongSwan Curve25519 Diffie-Hellman plugin
+
+Package: strongswan-mod-des
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-des-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 24987
+Description: StrongSwan DES crypto plugin
+
+Package: strongswan-mod-dhcp
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-dhcp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17415
+Description: StrongSwan DHCP based attribute provider plugin
+
+Package: strongswan-mod-dnskey
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-dnskey-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4522
+Description: StrongSwan DNS RR key decoding plugin
+
+Package: strongswan-mod-drbg
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-drbg-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8939
+Description: StrongSwan Deterministic random bit generator plugin
+
+Package: strongswan-mod-duplicheck
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-duplicheck-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12883
+Description: StrongSwan advanced duplicate checking plugin
+
+Package: strongswan-mod-eap-aka
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libsimaka, strongswan-mod-fips-prf
+Provides: strongswan-mod-eap-aka-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17021
+Description: StrongSwan EAP-AKA auth (RFC 4187) plugin
+
+Package: strongswan-mod-eap-aka-3gpp
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libsimaka
+Provides: strongswan-mod-eap-aka-3gpp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12978
+Description: StrongSwan EAP-AKA 3GPP Milenage card/provider (software K/OPc) plugin
+
+Package: strongswan-mod-eap-dynamic
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-eap-dynamic-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8742
+Description: StrongSwan EAP dynamic selector plugin
+
+Package: strongswan-mod-eap-identity
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-eap-identity-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4552
+Description: StrongSwan EAP identity helper plugin
+
+Package: strongswan-mod-eap-md5
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-eap-md5-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8687
+Description: StrongSwan EAP MD5 (CHAP) EAP auth plugin
+
+Package: strongswan-mod-eap-mschapv2
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-mod-des, strongswan-mod-md4
+Provides: strongswan-mod-eap-mschapv2-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17156
+Description: StrongSwan EAP MS-CHAPv2 EAP auth plugin
+
+Package: strongswan-mod-eap-radius
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-eap-radius-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 69915
+Description: StrongSwan EAP RADIUS auth plugin
+
+Package: strongswan-mod-eap-simaka-pseudonym
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libsimaka
+Provides: strongswan-mod-eap-simaka-pseudonym-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8816
+Description: StrongSwan EAP-SIM/AKA in-memory pseudonym storage plugin
+
+Package: strongswan-mod-eap-simaka-reauth
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libsimaka
+Provides: strongswan-mod-eap-simaka-reauth-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8801
+Description: StrongSwan EAP-SIM/AKA in-memory reauthentication storage plugin
+
+Package: strongswan-mod-eap-tls
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libtls
+Provides: strongswan-mod-eap-tls-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8984
+Description: StrongSwan EAP TLS auth plugin
+
+Package: strongswan-mod-epdg-idr
+Version: 6.0.7.118-r1
+Depends: libc, strongswan-charon=6.0.7-r118
+Provides: strongswan-mod-epdg-idr-any
+Source: /feed/wwand-ims
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4685
+Description: For the EAP-only connections it names (charon.plugins.epdg-idr.connections): the IMS APN goes out as IDr (TS 24.302 7.2.2), the identity the ePDG answers with is accepted.
+
+Package: strongswan-mod-ext-aka
+Version: 6.0.7.118-r1
+Depends: libc, strongswan-charon=6.0.7-r118, strongswan-libsimaka
+Provides: strongswan-mod-ext-aka-any
+Source: /feed/wwand-ims
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8852
+Description: charon's EAP-AKA card for a USIM it cannot reach itself: AUTHENTICATE runs in an external program (/usr/libexec/strongswan/ext-aka; wwand-ims-vowifi puts the modem's or a card reader's USIM there).
+
+Package: strongswan-mod-farp
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-farp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8576
+Description: StrongSwan fake arp respsonses plugin
+
+Package: strongswan-mod-fips-prf
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-mod-sha1
+Provides: strongswan-mod-fips-prf-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4516
+Description: StrongSwan FIPS PRF crypto plugin
+
+Package: strongswan-mod-forecast
+Version: 6.0.7-r118
+Depends: kmod-ipt-conntrack-extra, libc, libip4tc2, strongswan
+Provides: strongswan-mod-forecast-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17106
+Description: StrongSwan forward multi/broadcast traffic plugin
+
+Package: strongswan-mod-gcm
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-gcm-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8843
+Description: StrongSwan GCM AEAD wrapper crypto plugin
+
+Package: strongswan-mod-gcrypt
+Version: 6.0.7-r118
+Depends: libc, libgcrypt, strongswan
+Provides: strongswan-mod-gcrypt-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 26356
+Description: StrongSwan libgcrypt plugin
+
+Package: strongswan-mod-gmp
+Version: 6.0.7-r118
+Depends: libc, libgmp10, strongswan
+Provides: strongswan-mod-gmp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 26459
+Description: StrongSwan libgmp plugin
+
+Package: strongswan-mod-gmpdh
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-gmpdh-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 25340
+Description: StrongSwan DH-Groups; no libgmp dep plugin
+
+Package: strongswan-mod-ha
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-ha-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 45938
+Description: StrongSwan high availability cluster plugin
+
+Package: strongswan-mod-hmac
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-hmac-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4992
+Description: StrongSwan HMAC crypto plugin
+
+Package: strongswan-mod-kdf
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-kdf-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4683
+Description: StrongSwan KDF/PRF+ plugin
+
+Package: strongswan-mod-kernel-libipsec
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-kernel-libipsec-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 50056
+Description: StrongSwan libipsec kernel interface plugin
+
+Package: strongswan-mod-kernel-netlink
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-kernel-netlink-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 81346
+Description: StrongSwan netlink kernel interface plugin
+
+Package: strongswan-mod-ldap
+Version: 6.0.7-r118
+Depends: libc, libopenldap, strongswan
+Provides: strongswan-mod-ldap-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8592
+Description: StrongSwan LDAP plugin
+
+Package: strongswan-mod-led
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-led-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8616
+Description: StrongSwan LED blink on IKE activity plugin
+
+Package: strongswan-mod-load-tester
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-load-tester-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 30183
+Description: StrongSwan load testing plugin
+
+Package: strongswan-mod-lookip
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-lookip-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8674
+Description: StrongSwan enable fast virtual IP lookup and notification plugin
+
+Package: strongswan-mod-md4
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-md4-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8574
+Description: StrongSwan MD4 crypto plugin
+
+Package: strongswan-mod-md5
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-md5-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8574
+Description: StrongSwan MD5 crypto plugin
+
+Package: strongswan-mod-mgf1
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-mgf1-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4752
+Description: StrongSwan MGF1 crypto plugin
+
+Package: strongswan-mod-mysql
+Version: 6.0.7-r118
+Depends: libc, libmysqlclient-r3, strongswan, strongswan-mod-sql
+Provides: strongswan-mod-mysql-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12677
+Description: StrongSwan MySQL database interface plugin
+
+Package: strongswan-mod-openssl
+Version: 6.0.7-r118
+Depends: libc, libopenssl3, strongswan
+Provides: strongswan-mod-openssl-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 86191
+Description: StrongSwan OpenSSL crypto plugin
+
+Package: strongswan-mod-p-cscf
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-p-cscf-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4742
+Description: StrongSwan P-CSCF server address requests (RFC 7651) plugin
+
+Package: strongswan-mod-pem
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pem-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 13803
+Description: StrongSwan PEM decoding plugin
+
+Package: strongswan-mod-pgp
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pgp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 13083
+Description: StrongSwan PGP key decoding plugin
+
+Package: strongswan-mod-pkcs1
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pkcs1-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8789
+Description: StrongSwan PKCS1 key decoding plugin
+
+Package: strongswan-mod-pkcs11
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pkcs11-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 55866
+Description: StrongSwan PKCS11 key decoding plugin
+
+Package: strongswan-mod-pkcs12
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pkcs12-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8682
+Description: StrongSwan PKCS12 key decoding plugin
+
+Package: strongswan-mod-pkcs7
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pkcs7-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 25061
+Description: StrongSwan PKCS7 key decoding plugin
+
+Package: strongswan-mod-pkcs8
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pkcs8-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8645
+Description: StrongSwan PKCS8 key decoding plugin
+
+Package: strongswan-mod-pubkey
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-pubkey-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4570
+Description: StrongSwan raw public key plugin
+
+Package: strongswan-mod-random
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-random-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 4806
+Description: StrongSwan RNG plugin
+
+Package: strongswan-mod-rc2
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-rc2-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8571
+Description: StrongSwan RC2 crypto plugin
+
+Package: strongswan-mod-resolve
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-resolve-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8880
+Description: StrongSwan DNS resolver plugin
+
+Package: strongswan-mod-revocation
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-revocation-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17088
+Description: StrongSwan X509 CRL/OCSP revocation plugin
+
+Package: strongswan-mod-sha1
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-sha1-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12704
+Description: StrongSwan SHA1 crypto plugin
+
+Package: strongswan-mod-sha2
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-sha2-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8624
+Description: StrongSwan SHA2 crypto plugin
+
+Package: strongswan-mod-sha3
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-sha3-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8672
+Description: StrongSwan SHA3 and SHAKE crypto plugin
+
+Package: strongswan-mod-smp
+Version: 6.0.7-r118
+Depends: libc, libxml2-16, strongswan
+Provides: strongswan-mod-smp-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 16819
+Description: StrongSwan SMP configuration and control interface plugin
+
+Package: strongswan-mod-socket-default
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-socket-default-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 13088
+Description: StrongSwan default socket implementation for charon plugin
+
+Package: strongswan-mod-socket-dynamic
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-socket-dynamic-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8642
+Description: StrongSwan dynamic socket implementation for charon plugin
+
+Package: strongswan-mod-sql
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-sql-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 17007
+Description: StrongSwan SQL database interface plugin
+
+Package: strongswan-mod-sqlite
+Version: 6.0.7-r118
+Depends: libc, libsqlite3-0, strongswan, strongswan-mod-sql
+Provides: strongswan-mod-sqlite-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8586
+Description: StrongSwan SQLite database interface plugin
+
+Package: strongswan-mod-sshkey
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-sshkey-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12714
+Description: StrongSwan SSH key decoding plugin
+
+Package: strongswan-mod-stroke
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-charon, strongswan-ipsec
+Provides: strongswan-mod-stroke-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 145155
+Description: StrongSwan Stroke plugin
+
+Package: strongswan-mod-test-vectors
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-test-vectors-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 127428
+Description: StrongSwan crypto test vectors plugin
+
+Package: strongswan-mod-unity
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-unity-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 12677
+Description: StrongSwan Cisco Unity extension plugin
+
+Package: strongswan-mod-updown
+Version: 6.0.7-r118
+Depends: ip6tables, iptables, iptables-mod-ipsec, kmod-ipt-ipsec, libc, strongswan
+Provides: strongswan-mod-updown-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 33572
+Description: StrongSwan updown firewall plugin
+
+Package: strongswan-mod-vici
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-vici-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 136665
+Description: StrongSwan Versatile IKE Configuration Interface plugin
+
+Package: strongswan-mod-whitelist
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-whitelist-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 16967
+Description: StrongSwan peer identity whitelisting plugin
+
+Package: strongswan-mod-wolfssl
+Version: 6.0.7-r118
+Depends: libc, libwolfssl5.9.4.e624513f, strongswan
+Provides: strongswan-mod-wolfssl-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 47920
+Description: StrongSwan WolfSSL crypto plugin
+
+Package: strongswan-mod-x509
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-x509-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 74594
+Description: StrongSwan x509 certificate plugin
+
+Package: strongswan-mod-xauth-eap
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-xauth-eap-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8699
+Description: StrongSwan EAP XAuth backend plugin
+
+Package: strongswan-mod-xauth-generic
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-xauth-generic-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8653
+Description: StrongSwan generic XAuth backend plugin
+
+Package: strongswan-mod-xcbc
+Version: 6.0.7-r118
+Depends: libc, strongswan
+Provides: strongswan-mod-xcbc-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 8704
+Description: StrongSwan xcbc crypto plugin
+
+Package: strongswan-pki
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-libtls
+Provides: strongswan-pki-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 98800
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains the pki tool.
+
+Package: strongswan-swanctl
+Version: 6.0.7-r118
+Depends: libc, strongswan, strongswan-mod-vici
+Provides: strongswan-swanctl-any
+Source: /feed/strongswan
+License: GPL-2.0-or-later
+URL: https://strongswan.org/
+Maintainer: Philip Prindeville <philipp@redfish-solutions.com>, Noel Kuntze <noel.kuntze@thermi.consulting>
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 153935
+Description: StrongSwan is an OpenSource IPsec implementation for the Linux operating system. This package contains the swanctl utility.
+
+Package: wwand
+Version: 1.10.0_pre65-r1
+Depends: libc, libucode20230711>=2026.07.09, ucode>=2026.07.09, ucode-mod-fs, ucode-mod-rtnl, ucode-mod-struct, ucode-mod-ubus, ucode-mod-uci, ucode-mod-uloop
+Provides: ucode-mod-wwand-io=1.10.0_pre65-r1, wwand-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1093641
+Description: wwand is an event-driven connection manager daemon for cellular modems, supporting multiple modems and multiple parallel PDP contexts. This base package carries the daemon, the netifd proto shim, the QMI codec (qmux/tlv + service schemas), the generic service client, the SIM/APDU layer and the shared modem/context core. Install a backend package (wwand-qmi, wwand-mbim or wwand-ncm) for the control protocols your modems use.
+
+Package: wwand-apntest
+Version: 1.10.0_pre65-r1
+Depends: libc, wwand
+Provides: wwand-apntest-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 44672
+Description: Runs the configured APN tests in sequence on a dedicated test box: selects the SIM (physical slot), dials each APN through wwand and netifd, checks the address pool and resolvers, pings, and reports one verdict per check to an NSCA monitor (send_nsca, when `monitor` is configured). Tests are grouped by SIM so each slot switch happens once per run. Scheduled from cron (globals.schedule).
+
+Package: wwand-datapath-rmnet_nss
+Version: 1.10.0_pre65-r1
+Depends: libc, wwand-qmi
+Provides: wwand-datapath-rmnet_nss-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 22284
+Description: Datapath add-on for Qualcomm NSS builds (ipq807x and friends), where the modem datapath is offloaded to the NSS cores. The attach point is a global callback contract: rmnet_nss publishes rmnet_nss_callbacks and the vendor qmi_wwan_q driver calls nss_create() on each QMAP netdev it registers. Mainline rmnet makes no such call, so wwand's built-in rmnet/qmimux datapaths produce children that never reach the NSS shim — traffic forwards, but on the CPU. This datapath therefore creates nothing: qmi_wwan_q registers the children in its USB probe, one per its qmap_mode module parameter, and wwand adopts them, drives the per-channel link_state gate and binds each WDS session to the QMAP id the driver expects (0x81 upwards, not the config channel number). It claims any parent carrying those vendor children, with or without the NSS shim: they need adopting either way, and leaving a non-NSS vendor box to mainline rmnet makes it build a second set of children on a parent that already demuxes QMAP itself. For the offload, rmnet_nss must be LOADED BEFORE the modem's driver binds — qmi_wwan_q captures whether NSS is available at the moment it creates each child, so a module loaded afterwards leaves them without an NSS context; that case is logged and shown on the status page. That constraint belongs to the STOCK driver, not to NSS itself: the single nss_create() attempt can be turned into a bounded delayed-work retry, and the child then attaches whenever the NSS data plane comes up, in any order. If you build the vendor driver yourself, kuncy7/aw1000-nss-builder carries such a patch (package-patches/quectel-qmi-wwan/950-rmnet-nss-deferred-attach.patch). It is a change to the quectel-qmi-wwan kernel module, not to wwand, so nothing here can apply it for you — but it removes the ordering requirement at its source rather than working around it. Install it on a box with the vendor qmi_wwan_q driver; anywhere else it probes false and changes nothing.
+
+Package: wwand-datapath-rmnet_nss_mhi
+Version: 1.10.0_pre65-r1
+Depends: libc, wwand
+Provides: wwand-datapath-rmnet_nss_mhi-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 11906
+Description: The PCIe/MHI sibling of wwand-datapath-rmnet_nss, for Quectel's vendor pcie_mhi driver (mhi_netdev_quectel). That driver registers the QMAP children itself and calls the rmnet_nss callbacks on each, so wwand adopts them rather than creating any -- mainline rmnet would build a second set on a parent that already demuxes. It serves QMI and MBIM alike, because the driver does. The wire id differs: QMAP framing uses 0x81 upwards, MBIM framing uses the MBIM session id, which equals wwand's channel number on ordinary hardware and is offset by 112 on an SDX7x (PCI 17cb:0309). NOT hardware-verified: written from the driver sources. On any board without that driver it probes false and changes nothing.
+
+Package: wwand-esim
+Version: 1.10.0_pre65-r1
+Depends: libc, lpac, wwand
+Provides: wwand-esim-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 70882
+Description: Optional ES10c (SGP.22) profile management for wwand: EID, profile list, enable/disable/delete over the modem UIM APDU channel. SM-DP+ profile downloads and notification acknowledgements are driven by lpac: its ES10 APDUs are relayed through wwand's own APDU channel (ubus modem_apdu) by the stdio bridge, so wwand stays the sole owner of the modem — no separate AT port. lpac runs the ES9+ HTTPS on the router; no dedicated modem APN is required. The download is handled by an lpac binary (the +lpac dependency): either the generic openwrt-packages lpac, or the self-contained wwand-lpac (which PROVIDES lpac) — a single ~0.9 MB binary with a minimal static wolfSSL + libcurl linked in, needing no libcurl/libssl/libcrypto .so (vs the ~6.4 MB stock libcurl+ OpenSSL pulls in) and carrying the GSMA-capable TLS itself. Either works via /usr/bin/lpac; the stdio APDU bridge needs lpac >= 2.3.0 (upstream PR #399). See wwand-lpac/Makefile.
+
+Package: wwand-esim-transfer
+Version: 0.1.0-r2
+Depends: libc, libucode20230711>=2026.07.09, ucode>=2026.07.09, wwand-esim, wwand-lpac-curl
+Provides: wwand-esim-transfer-any
+Source: /feed/wwand-esim-transfer
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 100392
+Description: Moves an eSIM subscription off or onto the router. Release: disable and delete a profile and keep sending its delete notification until the operator's SM-DP+ acknowledged it (so the operator lets it be issued elsewhere). Import: an activation code (QR / ePIN) or a profile an operator queued for the card's EID (SM-DS). TS.43 (experimental): the router's SIM proves the subscription to the operator's entitlement server and gets an activation code for this router's eUICC or another device. Shows the SGP.22 v3 Device Change settings of profiles that carry them. `wwandctl transfer`; LuCI page in luci-app-wwand-esim-transfer.
+
+Package: wwand-gps
+Version: 1.10.0_pre65-r1
+Depends: libc, wwand
+Provides: wwand-gps-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 26245
+Description: wwand finds the modem's NMEA port during enumeration (reported as `gps_port`) and `option gnss` starts the receiver with the vendor AT command — QMI's LOC service is broken on Quectel and AT is what works, and only wwand has the port. This package reads that port: NMEA 0183 framing, checksums, RMC/GGA/GSA/ GSV/GLL/VTG/ZDA from ANY talker, reported through `modem_gps` as numbers, with the satellites in view and their SNR, the fix type and the DOP values. A modem WITHOUT an NMEA port gets the same NMEA over QMI LOC instead — on a QMI modem natively, on an MBIM modem over the QMI passthrough. The port wins where there is one. The LOC session is stopped before its client is released. ONE READER PER MODEM, so a two-modem router has two positions. `option gnss_set_time` hands the receiver's clock to wwand's own set_clock, which only ever steps a clock that is plainly unset and so never fights sysntpd. Good citizen: it writes no config at all and does not claim the `gps` ubus name, so ugps and an operator's own receiver are unaffected by installing it. One port is only ever read once — a second modem naming a tty that is already being read is refused rather than given half a stream.
+
+Package: wwand-ims
+Version: 0.2.0_pre32-r1
+Depends: ip-full, kmod-ipsec, kmod-ipsec4, kmod-ipsec6, kmod-vrf, libc, ucode-mod-digest, ucode-mod-fs, ucode-mod-socket, ucode-mod-struct, ucode-mod-ubus, ucode-mod-uci, ucode-mod-uloop, wwand>=1.10.0_pre20
+Provides: wwand-ims-any
+Source: /feed/wwand-ims
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 404614
+Description: VoLTE for a LAN SIP phone or a PBX trunk through a cellular modem. The router is its own IMS UE: it registers over the modem's IMS PDN, borrows the USIM over wwand's APDU channel, runs sec-agree ESP in an IMS VRF, and bridges RTP to the LAN (sipd, a SIP registrar/B2BUA). A wwand plugin also drives the modem's own IMS over QMI, and "wwandctl ims" sets the router up from the carrier MBN. Not for upstream.
+
+Package: wwand-ims-vowifi
+Version: 0.2.0_pre32-r1
+Depends: ip-full, kmod-xfrm-interface, libc, strongswan-charon, strongswan-mod-aes, strongswan-mod-constraints, strongswan-mod-curve25519, strongswan-mod-eap-aka, strongswan-mod-eap-identity, strongswan-mod-epdg-idr, strongswan-mod-ext-aka, strongswan-mod-fips-prf, strongswan-mod-gcm, strongswan-mod-gmp, strongswan-mod-hmac, strongswan-mod-kdf, strongswan-mod-kernel-netlink, strongswan-mod-p-cscf, strongswan-mod-pem, strongswan-mod-pkcs1, strongswan-mod-pubkey, strongswan-mod-random, strongswan-mod-sha1, strongswan-mod-sha2, strongswan-mod-socket-default, strongswan-mod-vici, strongswan-mod-x509, wwand-ims, xfrm
+Provides: wwand-ims-vowifi-any
+Source: /feed/wwand-ims
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 33264
+Description: VoWiFi for the router's own IMS UE: an IKEv2 tunnel to the operator's ePDG (EAP-AKA through the modem's USIM, the P-CSCF from the ePDG), the IMS traffic on an XFRM interface in a VRF of its own. On with ims_modem option access 'vowifi'; `wwand-ims-vowifi up|down|status` drives the tunnel by hand.
+
+Package: wwand-ipa
+Version: 0.2.0_p4-r1
+Depends: libc, wwand-esim, wwand-ipad
+Provides: wwand-ipa-any
+Source: /feed/wwand-ipa
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 60571
+Description: Lets an eIM manage the modem's eSIM (GSMA SGP.32): wwand polls it (after the connection comes up, then every ipa_interval seconds) with the ipad assistant, relays the assistant's card traffic over the modem's APDU channel, resets the SIM (or the modem) after a profile change and waits for the session on the new profile, runs direct downloads through lpac, and writes the enabled profile's APN into a wwand_sim section for its ICCID. Drives an IoT eUICC, or an SGP.22 consumer eUICC through ipad's emulation, whose results are signed with a device key the eIM imports (`wwandctl ipa export`). Enable per modem with `wwandctl ipa [modem] eim <file>`. While enabled, manual profile changes on that card are refused unless forced.
+
+Package: wwand-ipad
+Version: 0.2.0_p2-r1
+Depends: ca-bundle, libc
+Provides: wwand-ipad-any
+Source: /feed/wwand-ipad
+License: GPL-2.0-only Apache-2.0
+URL: https://github.com/ddimension/ipad
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 585775
+Description: ipad, a GSMA SGP.32 v1.3 IoT Profile Assistant: eIM packages (every PSMO and eCO), profile rollback, IPA/eUICC data, direct and indirect profile download, notifications and the connectivity parameters of the enabled profile. Drives an IoT eUICC, or an SGP.22 consumer eUICC through an emulation that signs its results with a device key the eIM imports. Reaches the card through wwand (lpac's stdio APDU protocol); mbedTLS linked in statically. Installed as /usr/lib/wwand/ipad; wwand-ipa runs it.
+
+Package: wwand-lpac
+Version: 2.3.0-r5
+Depends: libc
+Provides: lpac=2.3.0-r5, wwand-lpac-any
+Source: /feed/wwand-lpac
+License: AGPL-3.0-only GPL-3.0-or-later curl
+URL: https://github.com/estkme-group/lpac
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 836979
+Description: A single self-contained lpac binary for wwand-esim: minimal static wolfSSL (TLS 1.2/1.3, ECDHE, ECDSA+RSA, NIST + Brainpool curves, x25519, AES-GCM, SHA-2; built with WOLFSSL_NO_ASN_STRICT so the GSMA id-rspRole critical extension is accepted) and a minimal static libcurl (HTTPS only) are linked straight into lpac. No libcurl/libssl/libcrypto .so — ~1 MB total instead of the ~6.4 MB that libcurl+OpenSSL pulls in. Only the stdio + curl drivers are built (the wwand stdio bridge relays the eUICC APDUs through wwand's own modem_apdu channel). Drop-in replacement for the stock lpac package. Includes patch 110 (backport of upstream #399, the v2.3.0 stdio-driver fix).
+
+Package: wwand-lpac-curl
+Version: 2.3.0-r5
+Depends: libc
+Provides: wwand-lpac-curl-any
+Source: /feed/wwand-lpac
+License: AGPL-3.0-only GPL-3.0-or-later curl
+URL: https://curl.se
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 922839
+Description: The curl command-line tool from the same static build as wwand-lpac: a minimal libcurl (HTTPS only) and wolfSSL linked in, no shared libraries. Installed as /usr/libexec/wwand/curl for wwand's own HTTPS clients (the TS.43 entitlement client of wwand-esim-transfer), not as /usr/bin/curl.
+
+Package: wwand-mbim
+Version: 1.10.0_pre65-r1
+Depends: kmod-usb-net-cdc-mbim, libc, ucode-mod-digest, wwand-qmi
+Provides: wwand-mbim-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 182063
+Description: MBIM control backend for wwand (cdc_mbim driver): native MS Basic Connect (+ Extensions v2/v3) plus a QMI-over-MBIM passthrough that tunnels the whole QMI stack over the open MBIM channel for full CDC-level telemetry/config. The passthrough reuses qmi_backend, hence the dependency on wwand-qmi. Pair with wwand-mhi for modems attached over PCIe/MHI.
+
+Package: wwand-mhi
+Version: 1.10.0_pre65-r1
+Depends: kmod-mhi-net, kmod-mhi-pci-generic, kmod-mhi-wwan-ctrl, kmod-mhi-wwan-mbim, libc, wwand
+Provides: wwand-mhi-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 580
+Description: Support for cellular modems attached over PCIe/MHI (Foxconn T99W175 and similar), whose control ports appear on the kernel wwan subsystem. Pulls the MHI bus/PCI/control/data drivers and installs the wwan-subsystem hotplug. Install together with a control backend (wwand-qmi or wwand-mbim). For a modem that uses QMI over QRTR, install wwand-qrtr and set option device 'qrtr' in the modem configuration. Adding wwand-mbim is worth weighing on a QMI-driven MHI modem: many of them expose no DUN channel and therefore no AT port at all, and wwand can then carry AT over the modem's MBIM channel instead (Quectel QDU). The cost is that wwand-mbim currently pulls the USB MBIM transport with it, which this path does not use — and on a target built without USB support it cannot be selected at all. Without it the capability is simply absent: vendor AT commands, the protocol switch and AT telemetry are unavailable, which is a limitation rather than a failure.
+
+Package: wwand-ncm
+Version: 1.10.0_pre65-r1
+Depends: kmod-usb-net-cdc-ether, kmod-usb-net-cdc-ncm, kmod-usb-net-rndis, libc, wwand
+Provides: wwand-ncm-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 62919
+Description: NCM/ECM control backend for wwand: an AT-controlled datapath over a plain cdc_ncm / cdc_ether netdev, for modems that expose no cdc-wdm control device.
+
+Package: wwand-qlog
+Version: 0.1.0-r1
+Depends: libc, qlog, wwand
+Provides: wwand-qlog-any
+Source: /feed/wwand-qlog
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 24777
+Description: `wwandctl qlog`: start, inspect and stop a Qualcomm diag capture with Quectel QLog on the modem's DM/DIAG port, which wwand resolves. On demand only; the storage sink (TCP, TFTP, FTP, a directory) is QLog's own and passed through verbatim, and a capture without one is refused so a QMDL cannot fill the router's flash.
+
+Package: wwand-qmi
+Version: 1.10.0_pre65-r1
+Depends: kmod-rmnet, kmod-usb-net-qmi-wwan, libc, wwand
+Provides: wwand-qmi-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 126885
+Description: QMI control backend for wwand: talks QMI natively over /dev/cdc-wdmX (qmi_wwan driver) with QMAP multiplexing (rmnet), without spawning uqmi/qmicli. This is the common case for most cellular routers. Pair with wwand-mhi for modems attached over PCIe/MHI.
+
+Package: wwand-qrtr
+Version: 1.10.0_pre65-r1
+Depends: kmod-qrtr-mhi, libc, wwand-mhi, wwand-qmi
+Provides: wwand-qrtr-any
+Source: /feed/wwand
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 1
+Description: Installs the QMI backend and QRTR driver for PCIe/MHI modems that use QMI over QRTR. Set option device 'qrtr' in the modem configuration.
+
+Package: wwand-rsim
+Version: 0.1.1_p28-r1
+Depends: libc, rsim-card, wwand-qmi
+Provides: wwand-rsim-any
+Source: /feed/wwand-rsim
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 222608
+Description: Lets a Qualcomm modem use a SIM card that is not in its own slot, as if it were (QMI UIM Remote): in a reader on the router or on another machine reached over SSH (Phoenix/Smartmouse serial readers, the WB Electronics Smartmouse USB over libusb), in a phone paired over Bluetooth (SIM Access Profile), in a modem wwand does not manage (AT+CSIM), in another modem of this router, in a modem of another wwand router (over SSH, restricted with rsim-card --serve; that router needs wwand-rsim-provider), or in an osmo-remsim SIM bank (RSPRO). A lending modem detaches first and keeps its radio off; the lender's APN settings come along as a wwand_sim for the card. Configure per modem with `option rsim` (a wwand_simreader) or in LuCI. The modem firmware must have the service enabled: `wwandctl rsim [modem] enable --reset` (Quectel).
+
+Package: wwand-rsim-provider
+Version: 0.1.1_p28-r1
+Depends: libc, wwand-rsim
+Provides: wwand-rsim-provider-any
+Source: /feed/wwand-rsim
+License: GPL-2.0-only
+Architecture: arm_cortex-a7_neon-vfpv4
+Installed-Size: 10569
+Description: The provider side of wwand-rsim: `wwandctl rsim proxy`, which another router's wwand-rsim runs here over SSH to borrow the card of one of this router's modems (SIM Access or APDU by APDU, the modem's radio parked meanwhile), and `wwandctl rsim proxy --list`, which a scan from there shows. Without it this router lends its cards only to its own modems (SIM sponsor), and another router reaches them only over an AT port.
+
+Package: wwand-simauth
+Version: 0.1.0-r1
+Depends: libc, rpcd, wwand
+Provides: wwand-simauth-any
+Source: /feed/wwand-simauth
+License: GPL-2.0-only
+Architecture: all
+Installed-Size: 18948
+Description: The ubus object wwand.simauth: a modem's card identity (IMSI, ICCID, MNC length, IMEI) and the USIM AKA run (RES/CK/IK or AUTS) for an IMS UE that runs on another host, such as an Asterisk host doing VoWiFi, over HTTPS through uhttpd and rpcd. No raw APDU access; a per-modem allowlist of rpcd logins (list simauth_user), a `changed` event on card changes, and an rpcd ACL group that grants this object and nothing else of wwand.
+
