@@ -1,12 +1,15 @@
 # CI- und Build-Infrastruktur
 
-Alles läuft auf **eigenen self-hosted Runnern** (n401–n412, Label `openwrt`).
-`ddimension` ist ein **User-Account, keine Org** → Runner sind **repo-scoped an
-dieses Repo**; geteilte/Org-Runner gibt es nicht. Deshalb liegen auch die
-Image-Build-Workflows hier (nicht im openwrt-Fork), obwohl sie OpenWrt-Quellen
-bauen — der Fork hat keine Runner und Actions ist dort aus. Aus demselben Grund
-hat **ddimension/openwrt-addon-feed** (die Addon-Pakete, seit 2026-10-04 eigenes
-Repo) seine eigenen CTs: drei der elf sind dorthin umgezogen.
+Alles läuft auf **eigenen self-hosted Runnern** (Label `openwrt`), einem
+gemeinsamen Pool für dieses Repo und **ddimension/openwrt-addon-feed** (seit
+2026-12-28): zehn VMs, n401, n402, n404–n409, n411 und n412. `ddimension` ist ein
+**User-Account, keine Org**, Runner sind dort repo-scoped. Im **Pool-Modus**
+registriert sich ein freier Runner dort, wo ein Job wartet, baut genau diesen und
+meldet sich wieder ab. **Eine leere Runner-Liste ist deshalb normal.** Bedienung:
+`~/projects/containers/openwrt-runner/README.md`, Abschnitt „Pool-Modus“.
+
+Die Image-Build-Workflows liegen hier und nicht im openwrt-Fork, obwohl sie
+OpenWrt-Quellen bauen: Der Fork hat keine Runner, und Actions ist dort aus.
 
 Zwei Branches = zwei Kanäle des Feeds (Details: Haupt-README, „Branches and
 channels“): **`main`** = Entwicklung, **`stable`** = Releases. Beide sind
