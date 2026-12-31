@@ -22,7 +22,44 @@ trap 'endgroup' ERR
 group "bash setup.sh"
 # snapshot containers don't ship with the SDK to save bandwidth
 # run setup.sh to download and extract the SDK
-[ ! -f setup.sh ] || bash setup.sh
+#
+# ddimension: one host after the other instead of one try at FILE_HOST. On
+# 2026-12-31 downloads.cdn.openwrt.org answered 500 for snapshots/ and was fast
+# for releases/25.12-SNAPSHOT/, while downloads.openwrt.org stalled on exactly
+# those (20 s for a 1 kB sha256sums) -- the same file failed on one and loaded
+# from the other. Outside mirrors carry only numbered releases (releases/X.Y.Z:
+# halifax, garr, ...; snapshots: only ustc), so they are tried for those paths
+# only.
+# A mirror cannot slip anything in: setup.sh checks sha256sums against its GPG
+# signature with the keys baked into the image, and the archive against that
+# sha256sums. setup.sh deletes keys/ after importing them, so a retry gets a copy
+# back; a half-downloaded archive is removed, wget would otherwise save the next
+# one as NAME.1 and sha256sum -c would check the broken file.
+if [ -f setup.sh ]; then
+	# Order: the CDN (OpenWrt's own way to carry the load), the outside mirrors
+	# of the path, the origin last so it is spared.
+	sdk_mirrors=""
+	case "${VERSION_PATH:-snapshots}" in
+	releases/[0-9]*.[0-9]*.[0-9]*)
+		sdk_mirrors="https://ftp.halifax.rwth-aachen.de/openwrt https://openwrt.mirror.garr.it/openwrt" ;;
+	snapshots)
+		sdk_mirrors="https://mirrors.ustc.edu.cn/openwrt" ;;
+	esac
+	sdk_hosts="${UPSTREAM_URL:-} https://downloads.cdn.openwrt.org $sdk_mirrors https://downloads.openwrt.org"
+	rm -rf /tmp/sdk-keys; [ ! -d keys ] || cp -a keys /tmp/sdk-keys
+	sdk_ok=
+	for h in $sdk_hosts; do
+		for try in 1 2; do
+			[ -d keys ] || [ ! -d /tmp/sdk-keys ] || cp -a /tmp/sdk-keys keys
+			find . -maxdepth 1 \( -name 'sha256sums*' -o -name 'openwrt-*.tar.*' \) -delete
+			echo ">> SDK von $h (Versuch $try)"
+			if UPSTREAM_URL="$h" timeout 2400 bash setup.sh; then sdk_ok=1; break 2; fi
+			echo "::warning::SDK-Download von $h fehlgeschlagen (Versuch $try)"
+			sleep 15
+		done
+	done
+	[ -n "$sdk_ok" ] || { echo "::error::SDK von keinem Host ladbar: $sdk_hosts"; exit 1; }
+fi
 endgroup
 
 # --- persistente, arch-uebergreifend geteilte Caches -----------------------

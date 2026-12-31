@@ -82,6 +82,20 @@ Beide schreiben gh-pages **ausschließlich** über `.github/ci/publish-pages.sh`
   alter Workspace-Stand durchschlägt. (`docker cp`/Named-Volumes waren damals eine
   **Fehlspur** — der Bind-Mount war korrekt, nur die Quelle leer.) Eine lokale
   Composite-Action dafür geht nicht: die gibt es erst nach dem Checkout.
+- **OpenWrt-Downloads fallen pfadweise aus, Mirrors helfen nur bei Releases.**
+  Am 2026-12-31 lieferte `downloads.cdn.openwrt.org` für `snapshots/` HTTP 500
+  und war für `releases/25.12-SNAPSHOT/` schnell; `downloads.openwrt.org` hing
+  genau dort und lieferte Releases sofort. Fremde Mirrors (halifax, garr, tuna,
+  ustc) führen nur nummerierte Releases `releases/X.Y.Z/`, `snapshots/` nur ustc,
+  `releases/25.12-SNAPSHOT/` und `sources/` keiner. Darum probieren alle drei
+  Download-Stellen mehrere Hosts nacheinander, je zweimal, in der Reihenfolge
+  CDN, Mirrors des Pfads, Origin zuletzt (OpenWrts Lastweg zuerst, den Origin
+  schonen): SDK (`actions/openwrt-sdk/entrypoint.sh` um `setup.sh`;
+  GPG-geprüfte `sha256sums`, ein Mirror kann nichts unterschieben), ImageBuilder
+  (`build-imagebuilder.sh`: geprüft gegen die `sha256sums` von CDN bzw. Origin,
+  nur wenn beide nicht antworten gegen die des Mirrors, mit Warnung), Quellen im Voll-Build
+  (`build-images.sh`: `make download` in bis zu drei Runden vor dem Bau, weil
+  `download.pl` je Host nur einen wget-Versuch macht).
 
 Beispiel-Anlage:
 ```bash

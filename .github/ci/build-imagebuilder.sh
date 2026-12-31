@@ -17,20 +17,64 @@ export HOME=/home/builder
 cd /work
 
 # 1) offiziellen ramips/mt7621 ImageBuilder holen (snapshot bzw. neuestes 25.12.x)
+#
+# Mehrere Hosts nacheinander: am 2026-12-31 lieferte downloads.cdn.openwrt.org
+# fuer snapshots/ HTTP 500, downloads.openwrt.org hing dort (20 s fuer eine 1-kB-
+# Datei) und war fuer releases/ schnell. Fremde Mirrors fuehren nur nummerierte
+# Releases (halifax, garr); snapshots/ hat nur ustc. Reihenfolge: CDN (OpenWrts
+# eigener Lastweg), Mirrors, Origin zuletzt (schonen). Geprueft wird gegen die
+# sha256sums eines OpenWrt-eigenen Hosts (CDN, sonst Origin); nur wenn beide
+# nicht antworten, gegen die des Mirrors (Warnung) -- dieses Image hat keinen
+# OpenWrt-GPG-Schluessel, um sha256sums.asc zu pruefen wie setup.sh im SDK-Image.
+CDN="https://downloads.cdn.openwrt.org"
+ORIGIN="https://downloads.openwrt.org"
 if [ "$BASE" = "master" ]; then
-	IB_DIR="https://downloads.openwrt.org/snapshots/targets/ramips/mt7621"
+	IB_PATH="snapshots/targets/ramips/mt7621"
+	HOSTS="$CDN https://mirrors.ustc.edu.cn/openwrt $ORIGIN"
 else
-	REL="$(wget -qO- https://downloads.openwrt.org/releases/ | grep -oE '25\.12\.[0-9]+/' | tr -d / | sort -V | uniq | tail -1)"
+	REL=""
+	for h in $CDN https://ftp.halifax.rwth-aachen.de/openwrt $ORIGIN; do
+		REL="$(wget -T 30 -qO- "$h/releases/" | grep -oE '25\.12\.[0-9]+/' | tr -d / | sort -V | uniq | tail -1 || true)"
+		[ -z "$REL" ] || break
+	done
 	[ -n "$REL" ] || { echo "FEHLER: keine 25.12.x Release gefunden"; exit 2; }
 	echo "stable release: $REL"
-	IB_DIR="https://downloads.openwrt.org/releases/${REL}/targets/ramips/mt7621"
+	IB_PATH="releases/${REL}/targets/ramips/mt7621"
+	HOSTS="$CDN https://ftp.halifax.rwth-aachen.de/openwrt https://openwrt.mirror.garr.it/openwrt $ORIGIN"
 fi
-IBFILE="$(wget -qO- "$IB_DIR/" | grep -oE 'openwrt-imagebuilder-[^"]*ramips-mt7621\.Linux-x86_64\.tar\.(zst|xz)' | head -1)"
-[ -n "$IBFILE" ] || { echo "FEHLER: ImageBuilder nicht gefunden unter $IB_DIR"; exit 2; }
-echo "::group::download $IBFILE"
-wget -qO ib.tar "$IB_DIR/$IBFILE"
+IB_RE='openwrt-imagebuilder-[^ *]*ramips-mt7621\.Linux-x86_64\.tar\.(zst|xz)'
+REF_SUMS=""
+for h in $CDN $ORIGIN; do
+	# a failed wget can leave a partial text behind: only a complete download counts
+	REF_SUMS="$(wget -T 30 -t 2 -qO- "$h/$IB_PATH/sha256sums")" || REF_SUMS=""
+	[ -z "$REF_SUMS" ] || break
+done
+IBFILE=""
+for h in $HOSTS; do
+	for try in 1 2; do
+		SUMS="$REF_SUMS"
+		if [ -z "$SUMS" ]; then
+			SUMS="$(wget -T 30 -t 2 -qO- "$h/$IB_PATH/sha256sums")" || SUMS=""
+			[ -z "$SUMS" ] || echo "::warning::sha256sums von $h (CDN und Origin nicht erreichbar)"
+		fi
+		IBFILE="$(printf '%s\n' "$SUMS" | grep -oE "$IB_RE" | head -1 || true)"
+		if [ -n "$IBFILE" ]; then
+			echo "::group::download $IBFILE von $h (Versuch $try)"
+			rm -f ib.tar
+			if timeout 1800 wget -T 60 -t 3 -qO ib.tar "$h/$IB_PATH/$IBFILE" \
+				&& printf '%s\n' "$SUMS" | grep -E " \*?$IBFILE\$" | sed -E "s| \*?$IBFILE\$|  ib.tar|" | sha256sum -c -; then
+				echo "::endgroup::"
+				break 2
+			fi
+			echo "::endgroup::"
+		fi
+		echo "::warning::ImageBuilder von $h fehlgeschlagen (Versuch $try)"
+		IBFILE=""
+		sleep 15
+	done
+done
+[ -n "$IBFILE" ] || { echo "FEHLER: ImageBuilder von keinem Host ladbar ($HOSTS, $IB_PATH)"; exit 2; }
 rm -rf ib && mkdir ib && tar -C ib --strip-components=1 -xaf ib.tar
-echo "::endgroup::"
 cd ib
 
 # 2) wwand-Feed SIGNIERT einbinden

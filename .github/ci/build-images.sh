@@ -338,6 +338,22 @@ show_failed_logs() {
 	done
 }
 
+# Quellen vorab laden, mit Wiederholung. Fremde Mirrors fuer sources/ gibt es
+# nicht (2026-12-31 geprueft: halifax, garr, tuna, ustc, mirror2 liefern 404 oder
+# 403); scripts/download.pl wechselt schon zwischen sources.cdn.openwrt.org,
+# sources.openwrt.org und mirror2, aber je Host nur ein wget. Am 2026-12-31 riss
+# so der chateau-stable-Leg ab (52947570620: ath11k-firmware brach bei 6 von 40
+# MB mit "Connection timed out" ab, mirror2 hatte die Datei nicht). Eine zweite
+# Runde Minuten spaeter kommt meist durch, und mitten im Bau gibt es die nicht.
+# Ein Rest-Fehler bricht hier nicht ab: der Bau unten meldet dann, was fehlt.
+echo "::group::download"
+for try in 1 2 3; do
+	if make -j8 download BUILD_LOG=1; then break; fi
+	echo "::warning::make download fehlgeschlagen (Runde $try)"
+	[ "$try" = 3 ] || sleep 120
+done
+echo "::endgroup::"
+
 echo "::group::build"
 # MAKE_JOBS = vom Runner-CT freigegebene Kerne (im Workflow aus der cgroup-Quota
 # ermittelt). Fallback auf nproc, wenn nicht gesetzt -- ACHTUNG: nproc meldet im
