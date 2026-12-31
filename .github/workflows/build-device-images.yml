@@ -148,11 +148,13 @@ jobs:
           - slug: chateau
             base: master
             src_url: https://github.com/ddimension/openwrt.git
-            # Integration branch: latest openwrt main + device support (#24335)
-            # + QCA8081 2.5G TX-clock fix (#24566) + ath11k reboot fix (#24601).
-            # The individual PR branches stay clean for upstream; this branch
-            # carries all three so the built image actually works.
-            src_branch: chateau-ci
+            # Integration branch on top of JuliusBairaktaris/openwrt-ppe-nss
+            # (openwrt/openwrt#28166 ppe-xlate): new qcom-ppe switchdev driver
+            # + pcs-qcom-uniphy replace qca_edma/qca_ppe/pcs-qca-uniphy. The
+            # earlier chateau-ci carries (QCA8081 TX clock #24566, ath11k
+            # warm-reboot #24601, dma_rmb) are subsumed by Julius' tree; only
+            # the warm-reboot teardown fix is carried here as patch 989.
+            src_branch: chateau-ci-ppe-xlate
             target: qualcommax
             subtarget: ipq60xx
             devices: mikrotik_chateau-5g-r17-ax
