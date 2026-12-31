@@ -28,8 +28,9 @@ group "bash setup.sh"
 # for releases/25.12-SNAPSHOT/, while downloads.openwrt.org stalled on exactly
 # those (20 s for a 1 kB sha256sums) -- the same file failed on one and loaded
 # from the other. Outside mirrors carry only numbered releases (releases/X.Y.Z:
-# halifax, garr, ...; snapshots: only ustc), so they are tried for those paths
-# only.
+# halifax, garr, ...), so they are tried for those paths only. snapshots/ has
+# none: ustc answers every snapshots/ path with a 301 to the origin
+# (2026-12-31), tuna, sjtu, nju and aliyun with 404.
 # A mirror cannot slip anything in: setup.sh checks sha256sums against its GPG
 # signature with the keys baked into the image, and the archive against that
 # sha256sums. setup.sh deletes keys/ after importing them, so a retry gets a copy
@@ -42,8 +43,6 @@ if [ -f setup.sh ]; then
 	case "${VERSION_PATH:-snapshots}" in
 	releases/[0-9]*.[0-9]*.[0-9]*)
 		sdk_mirrors="https://ftp.halifax.rwth-aachen.de/openwrt https://openwrt.mirror.garr.it/openwrt" ;;
-	snapshots)
-		sdk_mirrors="https://mirrors.ustc.edu.cn/openwrt" ;;
 	esac
 	sdk_hosts="${UPSTREAM_URL:-} https://downloads.cdn.openwrt.org $sdk_mirrors https://downloads.openwrt.org"
 	rm -rf /tmp/sdk-keys; [ ! -d keys ] || cp -a keys /tmp/sdk-keys

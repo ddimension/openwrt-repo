@@ -21,7 +21,9 @@ cd /work
 # Mehrere Hosts nacheinander: am 2026-12-31 lieferte downloads.cdn.openwrt.org
 # fuer snapshots/ HTTP 500, downloads.openwrt.org hing dort (20 s fuer eine 1-kB-
 # Datei) und war fuer releases/ schnell. Fremde Mirrors fuehren nur nummerierte
-# Releases (halifax, garr); snapshots/ hat nur ustc. Reihenfolge: CDN (OpenWrts
+# Releases (halifax, garr); fuer snapshots/ gibt es keinen (ustc leitet seit
+# 2026-12-31 jeden snapshots/-Pfad per 301 auf den Origin um, tuna/sjtu/nju/
+# aliyun: 404). Reihenfolge: CDN (OpenWrts
 # eigener Lastweg), Mirrors, Origin zuletzt (schonen). Geprueft wird gegen die
 # sha256sums eines OpenWrt-eigenen Hosts (CDN, sonst Origin); nur wenn beide
 # nicht antworten, gegen die des Mirrors (Warnung) -- dieses Image hat keinen
@@ -30,7 +32,7 @@ CDN="https://downloads.cdn.openwrt.org"
 ORIGIN="https://downloads.openwrt.org"
 if [ "$BASE" = "master" ]; then
 	IB_PATH="snapshots/targets/ramips/mt7621"
-	HOSTS="$CDN https://mirrors.ustc.edu.cn/openwrt $ORIGIN"
+	HOSTS="$CDN $ORIGIN"
 else
 	REL=""
 	for h in $CDN https://ftp.halifax.rwth-aachen.de/openwrt $ORIGIN; do

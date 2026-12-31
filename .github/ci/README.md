@@ -86,8 +86,9 @@ Beide schreiben gh-pages **ausschließlich** über `.github/ci/publish-pages.sh`
   Am 2026-12-31 lieferte `downloads.cdn.openwrt.org` für `snapshots/` HTTP 500
   und war für `releases/25.12-SNAPSHOT/` schnell; `downloads.openwrt.org` hing
   genau dort und lieferte Releases sofort. Fremde Mirrors (halifax, garr, tuna,
-  ustc) führen nur nummerierte Releases `releases/X.Y.Z/`, `snapshots/` nur ustc,
-  `releases/25.12-SNAPSHOT/` und `sources/` keiner. Darum probieren alle drei
+  ustc) führen nur nummerierte Releases `releases/X.Y.Z/`; `snapshots/`,
+  `releases/25.12-SNAPSHOT/` und `sources/` keiner (ustc leitet `snapshots/`
+  per 301 auf den Origin um, Stand 2026-12-31). Darum probieren alle drei
   Download-Stellen mehrere Hosts nacheinander, je zweimal, in der Reihenfolge
   CDN, Mirrors des Pfads, Origin zuletzt (OpenWrts Lastweg zuerst, den Origin
   schonen): SDK (`actions/openwrt-sdk/entrypoint.sh` um `setup.sh`;
