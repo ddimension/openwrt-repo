@@ -93,9 +93,20 @@ echo "::group::feeds"
 # overrides OpenWrt's own package/ tree, not another feed — so these are
 # taken out (a persistent tree has them from packages) and installed from
 # ours BEFORE `install -a`, which then leaves them alone.
-FEED_OVERRIDES="strongswan"
-./scripts/feeds uninstall $FEED_OVERRIDES
-./scripts/feeds install -p wwand $FEED_OVERRIDES
+# Only those the pinned feed commit actually has: by default that commit is
+# the newest stable RELEASE, while these scripts always come from main, and a
+# release older than an override does not carry it yet (2026.11.16 has no
+# strongswan/, it came to main on 2026-11-21) -- demanding it there would
+# fail every leg without building anything.
+FEED_OVERRIDES=""
+for p in strongswan; do
+	[ -f "feeds/wwand/$p/Makefile" ] && FEED_OVERRIDES="$FEED_OVERRIDES $p" \
+		|| echo "::notice::$p: nicht im wwand-Feed dieses Stands, kommt aus packages"
+done
+if [ -n "$FEED_OVERRIDES" ]; then
+	./scripts/feeds uninstall $FEED_OVERRIDES
+	./scripts/feeds install -p wwand $FEED_OVERRIDES
+fi
 ./scripts/feeds install -a
 for p in $FEED_OVERRIDES; do
 	readlink "package/feeds/wwand/$p" >/dev/null \
@@ -159,12 +170,17 @@ grep -q '^CONFIG_PACKAGE_wwand=y' .config || { echo "FEHLER: wwand nicht selekti
 # strongSwan aus DIESEM Feed (FEED_OVERRIDES oben): nur dessen Kopie kennt
 # eap-aka und p-cscf. Die des packages-Feeds liesse defconfig die Symbole
 # still verwerfen -- dann fehlten sie im Image, ohne dass der Bau scheitert.
+# Without strongswan in the pinned feed (FEED_OVERRIDES empty, an older
+# release) there is no VoWiFi to check: wwand-ims-vowifi is not in that feed
+# either, and its strongswan symbols drop out of defconfig as expected.
+case " $FEED_OVERRIDES " in *" strongswan "*)
 for sym in CONFIG_PACKAGE_strongswan-mod-eap-aka=y CONFIG_PACKAGE_strongswan-mod-ext-aka=y \
 	CONFIG_PACKAGE_strongswan-mod-p-cscf=y CONFIG_PACKAGE_strongswan-mod-epdg-idr=y \
 	CONFIG_PACKAGE_strongswan-mod-vici=y; do
 	grep -q "^${sym}$" .config \
 		|| { echo "FEHLER: ${sym} nach defconfig nicht gesetzt (strongswan aus dem wwand-Feed?)"; exit 3; }
 done
+esac
 # CONFIG_TESTING_KERNEL haengt an HAS_TESTING_KERNEL, das nur gesetzt ist, wenn
 # das Target ein KERNEL_TESTING_PATCHVER hat (include/target.mk). Fehlt das,
 # wirft defconfig das Symbol still weg und der Leg baut den Default-Kernel --

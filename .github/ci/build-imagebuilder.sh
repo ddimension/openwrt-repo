@@ -60,7 +60,8 @@ ddimension-feed \
 umbim mbim-utils kmod-usb-net-cdc-mbim kmod-usb-net-qmi-wwan kmod-rmnet \
 kmod-usb-serial-option kmod-vrf luci lldpd \
 kmod-ipsec kmod-ipsec4 kmod-ipsec6 kmod-crypto-null ip-full ucode-mod-socket \
-strongswan strongswan-charon strongswan-mod-vici strongswan-swanctl \
+tcpdump pciutils usbutils"
+VOWIFI="strongswan strongswan-charon strongswan-mod-vici strongswan-swanctl \
 strongswan-mod-kernel-netlink strongswan-mod-socket-default strongswan-mod-random \
 strongswan-mod-kdf strongswan-mod-aes strongswan-mod-gcm strongswan-mod-sha1 \
 strongswan-mod-sha2 strongswan-mod-hmac strongswan-mod-mgf1 strongswan-mod-gmp \
@@ -69,8 +70,20 @@ strongswan-mod-pkcs1 strongswan-mod-pem strongswan-mod-constraints \
 strongswan-mod-eap-identity strongswan-mod-eap-aka strongswan-mod-fips-prf \
 strongswan-mod-ext-aka strongswan-mod-eap-simaka-pseudonym \
 strongswan-mod-eap-simaka-reauth strongswan-mod-p-cscf strongswan-mod-epdg-idr \
-kmod-xfrm-interface kmod-crypto-gcm xfrm \
-tcpdump pciutils usbutils"
+kmod-xfrm-interface kmod-crypto-gcm xfrm"
+# VoWiFi only with a feed tree that carries it: the stable tree is the newest
+# RELEASE, these scripts come from main, and a release from before the feed's
+# strongswan (2026.11.16: none, it came to main on 2026-11-21) has no ext-aka,
+# eap-aka, p-cscf or epdg-idr -- asking for them fails `make image` on every
+# profile. ext-aka is the marker: only this feed builds it. The list goes
+# through a variable, not a pipe into `grep -q`: under pipefail the early exit
+# of grep -q can SIGPIPE `make` and turn a hit into a miss.
+IB_PKGS="$(make package_list 2>/dev/null || true)"
+if printf '%s\n' "$IB_PKGS" | grep '^strongswan-mod-ext-aka-[0-9]' >/dev/null; then
+	PKGS="$PKGS $VOWIFI"
+else
+	echo "::notice::Feed-Stand ohne VoWiFi (kein strongswan-mod-ext-aka): Image ohne strongSwan"
+fi
 
 # 3) je Geraet ein Image (Signaturpruefung aktiv)
 #

@@ -215,21 +215,18 @@ jobs:
             target: ramips
             subtarget: mt7620
             devices: zyxel_lte3301-m209 zyxel_lte3301-q222
-          # x86/64 (der HP EliteBook 850 G7 als Testgeraet): upstream, aber mit
-          # CONFIG_ACPI_EC=y. OpenWrts x86-Kernel baut ohne EC-Treiber
-          # (generic/config-6.18: "# CONFIG_ACPI_EC is not set", x86 ueberschreibt
-          # es nicht); dann ueberspringt HPs WWAN-Power-Resource (PXP_._OFF/_ON)
-          # ihren ganzen Rumpf, das Modem bleibt ueber reboot und poweroff
-          # bestromt, und ein haengendes Modem kommt nur nach 30 s Power-Taste
-          # zurueck (wwand docs/gotchas.md, "A PCIe modem is switched off when
-          # the host shuts down"). Wie nr7101: Quelle upstream, die Aenderung
-          # als PATCH, kein Fork-Branch. Pakete fuer WLAN/USB-NIC/T7xx kommen aus
-          # config.x86. Nur master: der EliteBook laeuft auf SNAPSHOT.
+          # x86/64 (der HP EliteBook 850 G7 als Testgeraet): upstream main
+          # ohne Patch. Er braucht CONFIG_ACPI_EC=y (sonst ueberspringt HPs
+          # WWAN-Power-Resource PXP_._OFF/_ON ihren Rumpf, das Modem bleibt ueber
+          # reboot und poweroff bestromt; wwand docs/gotchas.md, "A PCIe modem
+          # is switched off when the host shuts down") -- das setzt upstream
+          # seit 92fb906e "x86: enable ACPI EC support" (2026-12-10) selbst, der
+          # eigene Backport-Patch ist damit weg. Pakete fuer WLAN/USB-NIC/T7xx
+          # kommen aus config.x86. Nur master: der EliteBook laeuft auf SNAPSHOT.
           - slug: x86
             base: master
             src_url: https://github.com/openwrt/openwrt.git
             src_branch: main
-            patch: .github/ci/x86-acpi-ec.patch
             target: x86
             subtarget: '64'
             devices: generic

@@ -1,7 +1,8 @@
 # Addition for the x86 leg only (x86/64 generic, master base): the HP EliteBook
 # 850 G7 test notebook. Appended to .config after config.wwand
-# (build-images.sh, via $SLUG). The kernel change itself (CONFIG_ACPI_EC=y) is
-# .github/ci/x86-acpi-ec.patch; see the matrix entry for why.
+# (build-images.sh, via $SLUG). The kernel option it needs, CONFIG_ACPI_EC=y,
+# is upstream's own x86 default since 92fb906e (2026-12-10); see the matrix
+# entry for why it matters.
 #
 # The notebook is reached over its WLAN (Intel AX201) or a USB NIC — an image
 # without these drivers flashed onto it leaves it unreachable, and it has no

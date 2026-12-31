@@ -290,6 +290,16 @@ Voll-Builds pinnen ihn, der zyxel-Leg wartet auf seinen `.published`-Stempel,
 `publish-images` stempelt die Images mit ihm. Ohne grünen Feed-Lauf (Job
 `feed` übersprungen) wird nichts gebaut und nichts publiziert.
 
+**Skripte von main, Pakete eines Releases:** Was die Skripte von einem Paket
+verlangen, das erst nach dem gebauten Release in den Feed kam, verlangen sie
+nur, wenn der gepinnte Stand es hat. Bisher ist das strongSwan mit VoWiFi
+(seit 2026-11-21 auf main, in keinem Release bis 2026.11.16): `build-images.sh`
+installiert die Feed-Kopie nur, wenn `feeds/wwand/strongswan` existiert, und
+prüft nur dann eap-aka/ext-aka/p-cscf/epdg-idr nach defconfig;
+`build-imagebuilder.sh` nimmt die VoWiFi-Pakete nur, wenn der stable-Baum
+`strongswan-mod-ext-aka` anbietet. Sonst scheiterte jeder Leg eines älteren
+Releases, ohne etwas zu bauen (2026-12-31, Lauf 52929932592).
+
 **Ort der Images:**
 - dauerhaft auf gh-pages unter `images/<gruppe>/<base>/`
   (`<gruppe>` = chateau | nbg7815 | nr7101 | lte3301 | x86 | zyxel, `<base>` = OpenWrt-Basis master |
@@ -337,14 +347,13 @@ DTS, LZMA-Loader). Quellen:
   erzeugen (er liegt in keinem Branch). Das Gerät lief vorher im zyxel-Leg
   (ImageBuilder), der keinen eigenen Kernel bauen kann.
 - **x86 (nur master, x86/64 `generic`, der HP EliteBook 850 G7):** **kein**
-  Fork-Branch — Quelle ist upstream `main`, die Änderung kommt wie bei nr7101
-  als `PATCH=.github/ci/x86-acpi-ec.patch`: `CONFIG_ACPI_EC=y` in
-  `target/linux/x86/64/config-6.18`. OpenWrts x86-Kernel baut ohne EC-Treiber;
-  dann tut HPs WWAN-Power-Resource nichts, das Modem bleibt über `reboot` und
-  `poweroff` bestromt, und ein hängendes kommt nur nach 30 s Power-Taste zurück
-  (wwand `docs/gotchas.md`). Alle von `ACPI_EC` abhängigen Symbole sind in den
-  OpenWrt-Configs schon beantwortet oder liegen unter abgeschalteten Menüs
-  (`HP_WMI`, `DELL_WMI_PRIVACY`), oldconfig fragt also nichts. `config.x86`
+  Fork-Branch und kein Patch — Quelle ist upstream `main`. Der EliteBook braucht
+  `CONFIG_ACPI_EC=y`: ohne EC-Treiber tut HPs WWAN-Power-Resource nichts, das
+  Modem bleibt über `reboot` und `poweroff` bestromt, und ein hängendes kommt
+  nur nach 30 s Power-Taste zurück (wwand `docs/gotchas.md`). Das setzt
+  upstream seit `92fb906e` „x86: enable ACPI EC support" (2026-12-10) selbst in
+  `target/linux/x86/64/config-6.18`; der frühere Backport-Patch
+  `x86-acpi-ec.patch` ist entfallen (er applizierte danach nicht mehr). `config.x86`
   legt WLAN (AX201), USB-NIC, i915, t7xx und das HP-Unlock-Modul ins Image.
   Nach gh-pages (`images/x86/master/`) gehen nur die beiden UEFI-Images
   (`ext4-combined-efi` für eine mit einem anderen OS geteilte Platte,
